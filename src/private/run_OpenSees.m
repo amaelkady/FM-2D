@@ -11,7 +11,7 @@
 %##########################################################################################################
 %##########################################################################################################
 
-function run_OpenSees (app)
+function run_OpenSees (app,existingModel)
 
 clc; fclose('all');
 
@@ -20,6 +20,7 @@ load(strcat(MainDirectory,'\temp_unpacked'));
 if MaxRunTime<=0,MaxRunTime=10;end % Use the launcher's default for an unset limit.
 
 OpenSEESFileNameX=[' ',PROJECT.OpenSEESFileName];
+if nargin>1, OpenSEESFileNameX=existingModel; end
 
 cd (MainDirectory);
 

@@ -1,6 +1,12 @@
 function Execution_Commands(app, FrameType, ExecutionOption, OpenSEESFileName, RFpath, EV, PO, EQ, ELF, CDPO, TTH, PM_Option, BraceLayout)
 global MainDirectory ProjectPath
 
+% Run-only scripts are user-owned: bypass all generation and Tcl cleanup.
+if ExecutionOption==2
+    run_Existing_Tcl(app,OpenSEESFileName,EV,false);
+    return
+end
+
 cd(RFpath);
 mkdir('Results');
 
