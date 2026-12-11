@@ -10,7 +10,7 @@ xx= xx(~isspace(xx)); % remove spaces from project name to get opensees file nam
 OpenSEESFileName = [xx,'.tcl'];
 clear xx;
 
-PROJECT.Version             = 6.261202;
+PROJECT.Version             = 6.261203;
 PROJECT.MainDirectory       = MainDirectory;
 PROJECT.ProjectPath         = ProjectPath;
 PROJECT.ProjectName         = ProjectName;

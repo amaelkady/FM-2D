@@ -28,6 +28,8 @@ end
 fprintf(INP,'\n');
 
 if AnalysisTypeID~=1
+    [columnFiber,beamFiber]=get_Fiber_Options();
+    write_FiberMember_Recorders(INP);
 
     if RECORDERS.Time==1
         fprintf(INP,'# TIME\n');
@@ -131,7 +133,7 @@ if AnalysisTypeID~=1
         fprintf(INP,'\n');
     end
 
-    if RECORDERS.Column==1
+    if RECORDERS.Column==1 && ~columnFiber
         fprintf(INP,'# COLUMN ELASTIC ELEMENT FORCES\n');
         for Story=NStory:-1:1
             for Axis=1:NBay+3
@@ -148,7 +150,7 @@ if AnalysisTypeID~=1
         fprintf(INP,'\n');
     end
 
-    if RECORDERS.Beam==1
+    if RECORDERS.Beam==1 && ~beamFiber
         fprintf(INP,'# BEAM ELASTIC ELEMENT FORCES\n');
         for Floor=NStory+1:-1:2
             if FrameType==1 || (FrameType==2 && BraceLayout==1 && rem(Floor,2)~=0)
