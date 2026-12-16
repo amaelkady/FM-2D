@@ -1,56 +1,31 @@
-function [DATA]= read_Analysis_Data(MainDirectory,RFpath,GM_No,GM,NStory,FILENAME,g,SFcurrent,DATA,RECORDERS, subfoldername)
+function DATA=read_Analysis_Data(MainDirectory,RFpath,GM_No,GM,NStory,FILENAME,g,SFcurrent,DATA,RECORDERS,subfoldername)
+% Read enabled dynamic responses without changing the caller's working folder.
+folder=fullfile(RFpath,'Results',subfoldername);
+DATA.TimeX=read_RecorderData(fullfile(folder,'Time.out'));
+DATA.SDRincrmax=NaN;DATA.PFAincrmax=NaN;
 
-cd (strcat(RFpath,'\Results\',subfoldername));
-
-% Read Time
-DATA.TimeX= importdata('Time.out');
-
-% Read Story Drifts
 if RECORDERS.SDR==1
-    for i=1:NStory
-        FilenameX1=strcat(FILENAME.SDR,num2str(i),'_MF.out');
-        DATA.SDR{i} = importdata(FilenameX1);
+    peaks=NaN(1,NStory);
+    for story=1:NStory
+        DATA.SDR{story}=read_RecorderData(fullfile(folder,sprintf('%s%d_MF.out',FILENAME.SDR,story)));
+        if ~isempty(DATA.SDR{story}),peaks(story)=max(abs(DATA.SDR{story}(:,1)));end
     end
+    DATA.SDRincrmax=max(peaks);
 end
 
-% Read Floor Accelerations
+% Acceleration is optional for a fixed-scale dynamic run.
 if RECORDERS.RFA==1
-    for i=1:NStory+1
-        FilenameX2=strcat(FILENAME.RFA,num2str(i),'_MF.out');
-        DATA.RFA{i} = importdata(FilenameX2);
+    acc=read_RecorderData(fullfile(MainDirectory,'GM.txt'));
+    time=DATA.TimeX(:,1);
+    DATA.EQ_Inter=get_GM_Kinematics(acc(:),GM.dt{GM_No},time(12:end),g);
+    peaks=NaN(1,NStory);
+    for floor=1:NStory+1
+        DATA.RFA{floor}=read_RecorderData(fullfile(folder,sprintf('%s%d_MF.out',FILENAME.RFA,floor)));
+        relative=DATA.RFA{floor}(12:end,1)/g;
+        n=min(numel(relative),numel(DATA.EQ_Inter));
+        DATA.PFA{floor}=relative(1:n)+SFcurrent*DATA.EQ_Inter(1:n);
+        if floor>1 && n>0,peaks(floor-1)=get_Absolute_Acceleration_Peak(time(12:11+n),relative(1:n),acc(:),GM.dt{GM_No},SFcurrent);end
     end
+    DATA.PFAincrmax=max(peaks);
 end
-
-%% Calculate Absolute Acceleration per Floor
-A = importdata(strcat(MainDirectory,'\GM.txt'));
-acc = reshape(A.', [], 1);
-
-Time=DATA.TimeX(:,1);
-DATA.EQ_Inter = get_GM_Kinematics(acc,GM.dt{:,GM_No},Time(12:end,1),g);
-
-
-for i=1:NStory+1
-    sizeRFA(i)=size(DATA.RFA{i},1);
 end
-
-for i=1:NStory+1
-    % evalc(strcat('DATA.PFA',num2str(i),'= DATA.RFA', num2str(i), '(12:end,1)/g + SFcurrent * DATA.EQ_Inter(:,1)'));
-    if sizeRFA(i) == size(DATA.EQ_Inter,1)+11
-        DATA.PFA{i} = DATA.RFA{i}(12:end,1)/g + SFcurrent * DATA.EQ_Inter(:,1);
-    else
-        rfa=DATA.RFA{i}(12:end,1)/g;
-        gfa=DATA.EQ_Inter(:,1);
-        minsize = min(length(rfa),length(gfa));
-        DATA.PFA{i} = rfa(1:minsize) + SFcurrent * gfa(1:minsize);
-    end
-end
-
-%%
-for i=1:NStory
-    SDRincrmaxi(i)=max(abs(DATA.SDR{i}));
-    PFAincrmaxi(i)=max(abs(DATA.PFA{i+1}));
-end
-DATA.SDRincrmax=max(SDRincrmaxi);
-DATA.PFAincrmax=max(PFAincrmaxi);
-
-cd (MainDirectory);

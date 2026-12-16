@@ -65,18 +65,18 @@ for GM_No=GM_Start:GM_Last
         if isfield(RunResult,'Target'), RunTarget(count)=RunResult.Target; end
         if RunResult.State=="TIMEOUT", continue; end
         %% Read Time Data
-        dumVar=importdata('Time.out');
+        dumVar=read_RecorderData('Time.out');
         time=dumVar(:,1);
         
         %% Read SDR data
         if RECORDERS.SDR==1
             for Story=1:NStory
-                x=importdata([FILENAME.SDR,num2str(Story),'_MF.out']);
+                x=read_RecorderData([FILENAME.SDR,num2str(Story),'_MF.out']);
                 SDR_All(count,Story)=max(abs(x(12:end,1)));
                 RDR_All(count,Story)=    abs(x(end,1));
                 
                 if FloorLink==2
-                    x=importdata([FILENAME.SDR,num2str(Story),'_EGF.out']);
+                    x=read_RecorderData([FILENAME.SDR,num2str(Story),'_EGF.out']);
                     SDR_All_EGF(count,Story)=max(abs(x(12:end,1)));
                     RDR_All_EGF(count,Story)=    abs(x(end,1));
                 end
@@ -91,16 +91,16 @@ for GM_No=GM_Start:GM_Last
         %% Read Floor Relative Acceleration data
         if RECORDERS.RFA==1
             for Floor=1:NStory+1
-                MF_RFA{Floor}=importdata([FILENAME.RFA,num2str(Floor),'_MF.out'])/g;
-                if FloorLink==2, EGF_RFA{Floor}=importdata([FILENAME.RFA,num2str(Floor),'_EGF.out'])/g; end
+                MF_RFA{Floor}=read_RecorderData([FILENAME.RFA,num2str(Floor),'_MF.out'])/g;
+                if FloorLink==2, EGF_RFA{Floor}=read_RecorderData([FILENAME.RFA,num2str(Floor),'_EGF.out'])/g; end
             end
         end
         
         %% Read Floor Relative Velocity data
         if RECORDERS.RFV==1
             for Floor=1:NStory+1
-                MF_RFV{Floor}=importdata([FILENAME.RFV,num2str(Floor),'_MF.out']);
-                if FloorLink==2, EGF_RFV{Floor}=importdata([FILENAME.RFV,num2str(Floor),'_EGF.out']); end
+                MF_RFV{Floor}=read_RecorderData([FILENAME.RFV,num2str(Floor),'_MF.out']);
+                if FloorLink==2, EGF_RFV{Floor}=read_RecorderData([FILENAME.RFV,num2str(Floor),'_EGF.out']); end
             end
         end
         
@@ -110,11 +110,9 @@ for GM_No=GM_Start:GM_Last
         
         if RECORDERS.RFA==1
             for Floor=1:NStory+1
-                x=MF_RFA{Floor}(12:end,1)+ SF_GM * GMacc_Inter(:,1);
-                PFA_All(count,Floor)=max(abs(x));
+                PFA_All(count,Floor)=get_Absolute_Acceleration_Peak(Analysistime,MF_RFA{Floor}(12:end,1),GMacc,GMdt,SF_GM,Floor==1);
                 if FloorLink==2
-                    x=EGF_RFA{Floor}(12:end,1)+ SF_GM * GMacc_Inter(:,1);
-                    PFA_All_EGF(count,Floor)=max(abs(x));
+                    PFA_All_EGF(count,Floor)=get_Absolute_Acceleration_Peak(Analysistime,EGF_RFA{Floor}(12:end,1),GMacc,GMdt,SF_GM,Floor==1);
                 end
             end
         end
@@ -164,7 +162,7 @@ if RECORDERS.SDR==1
     file1 = fopen('Summary Maximum SDR.txt','wt');
     for i=1:count
         for Story = 1:NStory
-            fprintf(file1,'%5.4f\t',SDR_All(i,Story));
+            fprintf(file1,'%.8g\t',SDR_All(i,Story));
         end
         fprintf(file1,'\n');
     end
@@ -175,7 +173,7 @@ if RECORDERS.SDR==1
     file1 = fopen('Summary Maximum RDR.txt','wt');
     for i=1:count
         for Story = 1:NStory
-            fprintf(file1,'%5.4f\t',RDR_All(i,Story));
+            fprintf(file1,'%.8g\t',RDR_All(i,Story));
         end
         fprintf(file1,'\n');
     end
@@ -186,7 +184,7 @@ if RECORDERS.RFA==1
     file1 = fopen('Summary Maximum PFA.txt','wt');
     for i=1:count
         for Floor = 1:NStory+1
-            fprintf(file1,'%5.3f\t',PFA_All(i,Floor));
+            fprintf(file1,'%.8g\t',PFA_All(i,Floor));
         end
         fprintf(file1,'\n');
     end
@@ -197,7 +195,7 @@ if RECORDERS.RFV==1
     file1 = fopen('Summary Maximum PFV.txt','wt');
     for i=1:count
         for Floor = 1:NStory+1
-            fprintf(file1,'%5.3f\t',PFV_All(i,Floor));
+            fprintf(file1,'%.8g\t',PFV_All(i,Floor));
         end
         fprintf(file1,'\n');
     end
@@ -209,7 +207,7 @@ if FloorLink==2
         file1 = fopen('Summary Maximum SDR_EGF.txt','wt');
         for i=1:count
             for Story = 1:NStory
-                fprintf(file1,'%5.4f\t',SDR_All_EGF(i,Story));
+                fprintf(file1,'%.8g\t',SDR_All_EGF(i,Story));
             end
             fprintf(file1,'\n');
         end
@@ -220,7 +218,7 @@ if FloorLink==2
         file1 = fopen('Summary Maximum RDR_EGF.txt','wt');
         for i=1:count
             for Story = 1:NStory
-                fprintf(file1,'%5.4f\t',RDR_All_EGF(i,Story));
+                fprintf(file1,'%.8g\t',RDR_All_EGF(i,Story));
             end
             fprintf(file1,'\n');
         end
@@ -231,7 +229,7 @@ if FloorLink==2
         file1 = fopen('Summary Maximum PFA_EGF.txt','wt');
         for i=1:count
             for Floor = 1:NStory+1
-                fprintf(file1,'%5.3f\t',PFA_All_EGF(i,Floor));
+                fprintf(file1,'%.8g\t',PFA_All_EGF(i,Floor));
             end
             fprintf(file1,'\n');
         end
@@ -242,7 +240,7 @@ if FloorLink==2
         file1 = fopen('Summary Maximum PFV_EGF.txt','wt');
         for i=1:count
             for Floor = 1:NStory+1
-                fprintf(file1,'%5.3f\t',PFV_All_EGF(i,Floor));
+                fprintf(file1,'%.8g\t',PFV_All_EGF(i,Floor));
             end
             fprintf(file1,'\n');
         end

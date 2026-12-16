@@ -16,44 +16,24 @@ elseif EQ==1 && Uncertainty==1;   SubRFname = [GM.name{GM_No},'_',num2str(Ri)];
 elseif CDPO==1;                   SubRFname = 'Pushover';                        
 elseif TTH==1;                    SubRFname = 'Tsunami';                         end
 
-%% Go inside the results folder and read results
-cd (strcat(RFpath,'\Results\',SubRFname));
-
-% Read SDR Data
-if RECORDERS.SDR==1
-    evalc(strcat('x=importdata(','''',FILENAME.SDR,'1_MF.out','''',')'));
-    SDR_MF(:,1)=x(10:end,1);
-end
-
-% Read Base Shear Force Data
-if RECORDERS.Support==1 % Compute BSF based on support reaction
-    BSF=0;
-    for Axis=1:NBay+3	
-        evalc(['x=importdata(','''',FILENAME.Support,num2str(Axis),'.out','''',')']);
-        Column_Shear(:,Axis)=x(10:end,1);
-    end
-elseif RECORDERS.Column==1 % Compute BSF based on column (and CGP) forces
-    BSF=0;
-    for Axis=1:NBay+3	
-        evalc(['x=importdata(','''',FILENAME.Column,'1',num2str(Axis),'.out','''',')']);
-        if FrameType~=1 && Axis<=NBay+1; evalc(['x2=importdata(','''',FILENAME.CGP,'1',num2str(Axis),'.out','''',')']); else; x2=zeros(size(x,1),1); end
-        Column_Shear(:,Axis)=x(10:end,1)+x2(10:end,1);
-    end
-end
-
-cd (MainDirectory)
-
-% Calculate Base Shear Force History
-BSF=sum(Column_Shear,2);
+% Read the synchronized complete portion without changing the working folder.
+config=struct('FrameType',FrameType,'NBay',NBay,'RECORDERS',RECORDERS,'FILENAME',FILENAME);
+% Progression markers use the same row numbers as the raw recorder histories.
+if plotstatus==0,config.FirstRow=1;end
+[displacement,BSF]=read_BSF_Histories(config,fullfile(RFpath,'Results',SubRFname),[FILENAME.SDR '1_MF.out']);
+SDR_MF=displacement;
+POC=struct('Ke',NaN,'Ks',NaN,'Vy',NaN,'Vp',NaN,'Vmax',NaN);
 
 if PO==1 || ELF==1
     try
         % get pushover curve key parameters
         X=abs(SDR_MF(:,1));
         Y=abs(BSF);
-        indx=find(BSF>0.01);
-        X(min(indx)-1:end,:)=[];
-        Y(min(indx)-1:end,:)=[];
+        [~,peak]=max(abs(BSF));
+        direction=sign(BSF(peak));if direction==0,direction=1;end
+        indx=find(direction*BSF < -0.01,1);
+        if ~isempty(indx),X(max(1,indx-1):end,:)=[];end
+        if ~isempty(indx),Y(max(1,indx-1):end,:)=[];end
         Data = [X Y];
         [POC.Ke, POC.Ks, POC.Vy, POC.Vp, POC.Vmax] = get_backbone_markers(Data);
         POC.indxY   = find(Data(:,2)==POC.Vy);
@@ -72,16 +52,18 @@ if plotstatus==1
     if PO==1 || ELF==1
         X=abs(SDR_MF(:,1)*100);
         Y=abs(BSF/Ws);
-        indx=find(BSF>0.01);
-        X(min(indx)-1:end,:)=[];
-        Y(min(indx)-1:end,:)=[];
-        set(gca,'XLim',[0 1.2*max(abs(X))]);
-        set(gca,'YLim',[0 round(1.2*max(abs(Y))*100)/100]);
+        [~,peak]=max(abs(BSF));
+        direction=sign(BSF(peak));if direction==0,direction=1;end
+        indx=find(direction*BSF < -0.01,1);
+        if ~isempty(indx),X(max(1,indx-1):end,:)=[];end
+        if ~isempty(indx),Y(max(1,indx-1):end,:)=[];end
+        set(gca,'XLim',[0 max(eps,1.2*max(abs(X)))]);
+        set(gca,'YLim',[0 max(0.01,round(1.2*max(abs(Y))*100)/100)]);
     else
         X=(SDR_MF(:,1)*100);
         Y=(BSF/Ws);    
-        set(gca,'XLim',[-1.2*max(abs(X)) 1.2*max(abs(X))]);
-        set(gca,'YLim',[-round(1.2*max(abs(Y))*100)/100 round(1.2*max(abs(Y))*100)/100]);
+        set(gca,'XLim',[-max(eps,1.2*max(abs(X))) max(eps,1.2*max(abs(X)))]);
+        set(gca,'YLim',[-max(0.01,round(1.2*max(abs(Y))*100)/100) max(0.01,round(1.2*max(abs(Y))*100)/100)]);
     end
     
     plot (X, Y,'-k','LineWidth',1.5);
@@ -95,7 +77,7 @@ if plotstatus==1
         str{2}=['V_{y} = ', num2str(round(POC.Vy))];
         str{3}=['V_{p} = ', num2str(round(POC.Vp))];
         str{4}=['V_{max} = ', num2str(round(POC.Vmax))];
-        text(0.8*max(abs(X)), 0.7*round(1.2*max(abs(Y))*100)/100,  str)
+        text(0.8*max(abs(X)), 0.7*max(0.01,round(1.2*max(abs(Y))*100)/100),  str)
     elseif EQ==1
         plot ([-max(abs(X))*1.5 max(abs(X))*1.5],[0 0], '-k','linewidth',0.5);
         plot ([0 0],[-max(abs(Y))*1.5 max(abs(Y))*1.5], '-k','linewidth',0.5);

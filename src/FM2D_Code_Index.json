@@ -1,0 +1,2214 @@
+{
+  "Updated": "2026-12-16",
+  "Groups": [
+    {
+      "Title": "Project definition",
+      "Files": [
+        "initialize_Project.m",
+        "TypeMessage_App.mlapp",
+        "Model_App.mlapp",
+        "Build_App.mlapp",
+        "Analysis_App.mlapp",
+        "Uncertainty_App.mlapp",
+        "import_ExcelData.m",
+        "private/import_GM_Data.m",
+        "private/consolidate_vars.m"
+      ]
+    },
+    {
+      "Title": "Build Tcl models",
+      "Files": [
+        "build_TCL_file.m",
+        "CREATOR_MODEL_MRF.m",
+        "CREATOR_MODEL_CBF.m",
+        "CREATOR_ANALYSIS.m",
+        "write_SourceSubroutine.m",
+        "write_Recorders.m"
+      ]
+    },
+    {
+      "Title": "Run serial or existing Tcl",
+      "Files": [
+        "ExecutionMessage_App.mlapp",
+        "Execution_Commands.m",
+        "private/run_Existing_Tcl.m",
+        "private/run_OpenSees.m",
+        "run_exe.m",
+        "private/run_Process_WithDeadline.m",
+        "private/read_RunOutcome.m",
+        "private/show_RunCompletion.m"
+      ]
+    },
+    {
+      "Title": "Parallel runs and uncertainty",
+      "Files": [
+        "private/Execution_Commands_par.m",
+        "private/validate_Parallel_Uncertainty.m",
+        "private/get_Dynamic_Jobs.m",
+        "private/CREATOR_MODEL_MRF_par.m",
+        "private/CREATOR_MODEL_CBF_par.m",
+        "private/CREATOR_ANALYSIS_par.m",
+        "private/run_OpenSees_par.m",
+        "private/run_Dynamic_Job.m",
+        "private/run_OpenSees_IDA_par.m"
+      ]
+    },
+    {
+      "Title": "Results and incomplete runs",
+      "Files": [
+        "private/read_Analysis_Data.m",
+        "private/save_Results_Dynamic.m",
+        "private/save_Results_IDA.m",
+        "private/save_RunResult.m",
+        "private/read_Selected_Profile.m",
+        "private/read_Incomplete_Profile.m",
+        "private/recover_Dynamic_PartialResults.m",
+        "private/get_all_data.m",
+        "private/get_Results_Identity.m",
+        "private/is_ResultsCache_Current.m"
+      ]
+    },
+    {
+      "Title": "Visualization",
+      "Files": [
+        "Visualize_App.mlapp",
+        "Visualize_Local_App.mlapp",
+        "Visualize_Response_Progression_App.mlapp",
+        "Visualize_PH_Progression_App.mlapp",
+        "Visualize_FD_App.mlapp",
+        "Visualize_GM_App.mlapp",
+        "private/plot_Response_Profiles.m",
+        "private/plot_EDP_Fragility.m",
+        "private/plot_Collapse_Fragility.m",
+        "private/plot_IDA.m",
+        "private/create_video.m"
+      ]
+    },
+    {
+      "Title": "Fiber member-end response",
+      "Files": [
+        "private/write_FiberMember_Recorders.m",
+        "private/get_Fiber_Options.m",
+        "private/local_Element_Name.m",
+        "private/get_FiberMember_Response.m",
+        "private/get_local_XYdata.m",
+        "private/plot_Local_Get_Labels.m",
+        "private/plot_FiberMember_Ends.m",
+        "private/plot_PH_state.m",
+        "private/plot_PH_state_fig.m"
+      ]
+    },
+    {
+      "Title": "OpenSees runtime",
+      "Files": [
+        "OpenSees.exe",
+        "FM2D_RunProtocol.tcl",
+        "Solver_Static.tcl",
+        "Solver_Dynamic.tcl",
+        "Construct_FiberColumn.tcl",
+        "Construct_FiberBeam.tcl",
+        "Spring_Rigid.tcl"
+      ]
+    },
+    {
+      "Title": "Developer reference",
+      "Files": [
+        "Developers_App.mlapp",
+        "Variable_Database.xlsx",
+        "private/populate_Developer_Tree.m",
+        "private/read_Developer_Variables.m",
+        "FM2D_Code_Index.json"
+      ]
+    }
+  ],
+  "Files": [
+    {
+      "Path": "About_App.mlapp",
+      "Name": "About_App.mlapp",
+      "Description": "[GUI] Display the FA-2D's summary description",
+      "References": []
+    },
+    {
+      "Path": "AISC_WF_Sec_Database.mat",
+      "Name": "AISC_WF_Sec_Database.mat",
+      "Description": "[data] Contains a structured array with all the cross-section geometric properties based on the AISC wide-flange cross-section database. Data are stored in imperial units.",
+      "References": []
+    },
+    {
+      "Path": "Analysis_App.mlapp",
+      "Name": "Analysis_App.mlapp",
+      "Description": "[GUI] Analysis type option and their parameters",
+      "References": [
+        "Uncertainty_App.mlapp",
+        "Visualize_GM_App.mlapp",
+        "private/get_Tsunami_Force.m",
+        "private/get_Tsunami_ForceTH_Breakdown.m",
+        "private/import_GM_Data.m",
+        "private/v2struct.m",
+        "private/validate_Parallel_Uncertainty.m",
+        "private/write_Error.m"
+      ]
+    },
+    {
+      "Path": "Build_App.mlapp",
+      "Name": "Build_App.mlapp",
+      "Description": "[GUI] Building data module",
+      "References": [
+        "private/get_Grid.m",
+        "private/get_Member_Data.m",
+        "private/get_Section_Database_Index.m",
+        "private/plot_MRF_with_labels.m",
+        "private/v2struct.m",
+        "private/write_Error.m",
+        "Material_Database.mat",
+        "private/read_Excel_BuildingData.m"
+      ]
+    },
+    {
+      "Path": "build_TCL_file.m",
+      "Name": "build_TCL_file.m",
+      "Description": "[function] builds the tcl file for the model",
+      "References": [
+        "CREATOR_ANALYSIS.m",
+        "CREATOR_MODEL_CBF.m",
+        "CREATOR_MODEL_MRF.m",
+        "CREATOR_MODEL_MRF_RC.m",
+        "CREATOR_MODEL_MRF_RC_Fiber.m",
+        "OpenSees.exe"
+      ]
+    },
+    {
+      "Path": "Check_SDRlimit.tcl",
+      "Name": "Check_SDRlimit.tcl",
+      "Description": "Check_SDRlimit ########################################################################",
+      "References": []
+    },
+    {
+      "Path": "Construct_Brace.tcl",
+      "Name": "Construct_Brace.tcl",
+      "Description": "Construct_Brace.tcl",
+      "References": []
+    },
+    {
+      "Path": "Construct_FiberBeam.tcl",
+      "Name": "Construct_FiberBeam.tcl",
+      "Description": "Construct_FiberBeam.tcl",
+      "References": []
+    },
+    {
+      "Path": "Construct_FiberColumn.tcl",
+      "Name": "Construct_FiberColumn.tcl",
+      "Description": "Construct_FiberColumn.tcl",
+      "References": []
+    },
+    {
+      "Path": "Construct_Panel_Cross.tcl",
+      "Name": "Construct_Panel_Cross.tcl",
+      "Description": "Construct_Panel_Cross.tcl",
+      "References": []
+    },
+    {
+      "Path": "Construct_Panel_RC.tcl",
+      "Name": "Construct_Panel_RC.tcl",
+      "Description": "Construct_Panel_RC.tcl",
+      "References": []
+    },
+    {
+      "Path": "Construct_Panel_Rectangle.tcl",
+      "Name": "Construct_Panel_Rectangle.tcl",
+      "Description": "Construct_Panel_Rectangle.tcl",
+      "References": []
+    },
+    {
+      "Path": "CREATOR_ANALYSIS.m",
+      "Name": "CREATOR_ANALYSIS.m",
+      "Description": "[function] Builds the the analysis code within the main tcl file of the numerical model",
+      "References": [
+        "write_Analysis_Dynamic.m",
+        "write_Analysis_Eigen.m",
+        "write_Analysis_ELF.m",
+        "write_Analysis_Gravity.m",
+        "write_Analysis_Gravity_BeamUniform.m",
+        "write_Analysis_Pushover.m",
+        "write_Animation.m",
+        "private/write_Analysis_Pushover_Tsunami_CDPO.m",
+        "private/write_Analysis_TTH.m"
+      ]
+    },
+    {
+      "Path": "CREATOR_MODEL_CBF.m",
+      "Name": "CREATOR_MODEL_CBF.m",
+      "Description": "[function] Builds the the geometry code within the main tcl file of the numerical model",
+      "References": [
+        "write_BasicInput.m",
+        "write_BCs.m",
+        "write_BeamSpring_CBF.m",
+        "write_BraceRigidLinks.m",
+        "write_Braces.m",
+        "write_ColumnSpring.m",
+        "write_EGFelements.m",
+        "write_EGFsprings.m",
+        "write_ElasticBeamsColumns.m",
+        "write_FloorLinks.m",
+        "write_GPspring.m",
+        "write_Mass.m",
+        "write_Nodes.m",
+        "write_OpenArguments.m",
+        "write_PreCalculatedGeometry.m",
+        "write_PZelement.m",
+        "write_PZspring.m",
+        "write_Recorders.m",
+        "write_ResultsFolder.m",
+        "write_SourceSubroutine.m",
+        "write_SpliceSpring.m"
+      ]
+    },
+    {
+      "Path": "CREATOR_MODEL_MRF.m",
+      "Name": "CREATOR_MODEL_MRF.m",
+      "Description": "[function] Builds the geometry code within the main tcl file of the numerical model",
+      "References": [
+        "write_BasicInput.m",
+        "write_BCs.m",
+        "write_BeamSpring_MRF.m",
+        "write_ColumnSpring.m",
+        "write_EGFelements.m",
+        "write_EGFsprings.m",
+        "write_ElasticBeamsColumns.m",
+        "write_ElasticRBS.m",
+        "write_FloorLinks.m",
+        "write_Mass.m",
+        "write_Nodes.m",
+        "write_OpenArguments.m",
+        "write_PreCalculatedGeometry.m",
+        "write_PZelement.m",
+        "write_PZspring.m",
+        "write_Recorders.m",
+        "write_ResultsFolder.m",
+        "write_SourceSubroutine.m",
+        "write_SpliceSpring.m"
+      ]
+    },
+    {
+      "Path": "CREATOR_MODEL_MRF_RC.m",
+      "Name": "CREATOR_MODEL_MRF_RC.m",
+      "Description": "[function] Builds the geometry code within the main tcl file of the numerical model",
+      "References": [
+        "write_BasicInput.m",
+        "write_BCs.m",
+        "write_FloorLinks.m",
+        "write_Mass.m",
+        "write_Nodes.m",
+        "write_OpenArguments.m",
+        "write_PreCalculatedGeometry.m",
+        "write_Recorders.m",
+        "write_ResultsFolder.m",
+        "write_SourceSubroutine.m",
+        "private/write_BeamSpring_MRF_RC.m",
+        "private/write_ColumnSpring_RC.m",
+        "private/write_EGFelements_RC.m",
+        "private/write_EGFsprings_RC.m",
+        "private/write_ElasticBeamsColumns_RC.m",
+        "private/write_PZ_RC.m"
+      ]
+    },
+    {
+      "Path": "CREATOR_MODEL_MRF_RC_Fiber.m",
+      "Name": "CREATOR_MODEL_MRF_RC_Fiber.m",
+      "Description": "Open File to Write Code",
+      "References": [
+        "write_BasicInput.m",
+        "write_EGFelements_FiberFrame.m",
+        "write_EGFsprings_FiberFrame.m",
+        "write_Mass_FiberFrame.m",
+        "write_Nodes_FiberFrame.m",
+        "write_OpenArguments.m",
+        "write_PreCalculatedGeometry.m",
+        "write_Recorders_FiberFrame.m",
+        "write_ResultsFolder.m",
+        "write_SourceSubroutine.m",
+        "private/write_BCs_FiberFrame.m",
+        "private/write_BeamsColumns_FiberFrame.m",
+        "private/write_FloorLinks_FiberFrame.m"
+      ]
+    },
+    {
+      "Path": "Developers_App.mlapp",
+      "Name": "Developers_App.mlapp",
+      "Description": "Developer code hierarchy and variable reference with sorting.",
+      "References": [
+        "AISC_WF_Sec_Database.mat",
+        "EURO_I_Sec_Database.mat",
+        "HSS_Sec_Database.mat",
+        "Material_Database.mat",
+        "Variable_Database.xlsx"
+      ]
+    },
+    {
+      "Path": "DisplayModel3D.tcl",
+      "Name": "DisplayModel3D.tcl",
+      "Description": "## DisplayModel3D $ShapeType $dAmp $xLoc $yLoc $xPixels $yPixels $nEigen",
+      "References": [
+        "DisplayPlane.tcl"
+      ]
+    },
+    {
+      "Path": "DisplayPlane.tcl",
+      "Name": "DisplayPlane.tcl",
+      "Description": "## DisplayPlane $ShapeType $dAmp $viewPlane $nEigen $quadrant",
+      "References": []
+    },
+    {
+      "Path": "EURO_I_Sec_Database.mat",
+      "Name": "EURO_I_Sec_Database.mat",
+      "Description": "[data] Contains a structured array with all the cross-section geometric properties based on the European I-shaped cross-section database. Data are stored in imperial units.",
+      "References": []
+    },
+    {
+      "Path": "Execution_Commands.m",
+      "Name": "Execution_Commands.m",
+      "Description": "Serial build-and-run dispatcher; existing Tcl mode bypasses generation and Tcl cleanup.",
+      "References": [
+        "CREATOR_ANALYSIS.m",
+        "CREATOR_MODEL_CBF.m",
+        "CREATOR_MODEL_MRF.m",
+        "CREATOR_MODEL_MRF_RC.m",
+        "CREATOR_MODEL_MRF_RC_Fiber.m",
+        "run_exe.m",
+        "private/process_EigenAnalysis.m",
+        "private/run_Existing_Tcl.m",
+        "private/run_OpenSees.m",
+        "private/write2file_ProjectSummary.m"
+      ]
+    },
+    {
+      "Path": "ExecutionMessage_App.mlapp",
+      "Name": "ExecutionMessage_App.mlapp",
+      "Description": "[GUI] Interface for selecting the execution type; whether a new tcl file will be built for the run or if the run will be based on the existing tcl file.",
+      "References": []
+    },
+    {
+      "Path": "Fiber_CHSS.tcl",
+      "Name": "Fiber_CHSS.tcl",
+      "Description": "Fiber_CHSS.tcl",
+      "References": []
+    },
+    {
+      "Path": "Fiber_GP.tcl",
+      "Name": "Fiber_GP.tcl",
+      "Description": "This routine creates a fiber section and aggregates torsion to it: plate section",
+      "References": []
+    },
+    {
+      "Path": "Fiber_RC_Circular.tcl",
+      "Name": "Fiber_RC_Circular.tcl",
+      "Description": "Fiber_RC_Circular $secTag $D $cover  $nBar $areaBar",
+      "References": []
+    },
+    {
+      "Path": "Fiber_RC_Rectangular.tcl",
+      "Name": "Fiber_RC_Rectangular.tcl",
+      "Description": "Fiber_RC_Rectangular $secTag $H $B $coverH $coverB $nBarTop $areaBarTop $nBarBot $areaBarBot $nBarIntTot $areaBarInt",
+      "References": []
+    },
+    {
+      "Path": "Fiber_RHSS.tcl",
+      "Name": "Fiber_RHSS.tcl",
+      "Description": "Fiber_RHSS.tcl",
+      "References": []
+    },
+    {
+      "Path": "Fiber_WF.tcl",
+      "Name": "Fiber_WF.tcl",
+      "Description": "SubRoutine to construct a fiber section: Wide-Flange or general I-shaped section",
+      "References": []
+    },
+    {
+      "Path": "FM2D_App.mlapp",
+      "Name": "FM2D_App.mlapp",
+      "Description": "Main console: project definition, model generation, execution and visualization.",
+      "References": [
+        "build_TCL_file.m",
+        "Execution_Commands.m",
+        "initialize_Project.m",
+        "About_App.mlapp",
+        "Analysis_App.mlapp",
+        "Build_App.mlapp",
+        "Developers_App.mlapp",
+        "ExecutionMessage_App.mlapp",
+        "Model_App.mlapp",
+        "Project_Summary_App.mlapp",
+        "TypeMessage_App.mlapp",
+        "Visualize_App.mlapp",
+        "private/consolidate_vars.m",
+        "private/Execution_Commands_par.m",
+        "private/get_IM.m",
+        "private/show_RunCompletion.m",
+        "private/v2struct.m",
+        "private/validate_Parallel_Uncertainty.m",
+        "private/write_Error.m"
+      ]
+    },
+    {
+      "Path": "FM2D_Code_Index.json",
+      "Name": "FM2D_Code_Index.json",
+      "Description": "Application reference/runtime data.",
+      "References": []
+    },
+    {
+      "Path": "FM2D_RunProtocol.tcl",
+      "Name": "FM2D_RunProtocol.tcl",
+      "Description": "Publish validated run states, enforce Tcl deadlines and preserve accepted static progress.",
+      "References": []
+    },
+    {
+      "Path": "Generate_lognrmrand.tcl",
+      "Name": "Generate_lognrmrand.tcl",
+      "Description": "Generate_lognrmrand.tcl",
+      "References": []
+    },
+    {
+      "Path": "get_GM_Record.m",
+      "Name": "get_GM_Record.m",
+      "Description": "Return the full imported ground-motion record with a zero-based time axis.",
+      "References": []
+    },
+    {
+      "Path": "get_Period.m",
+      "Name": "get_Period.m",
+      "Description": "[function] Runs eigen analysis and gets the first mode period",
+      "References": [
+        "CREATOR_ANALYSIS.m",
+        "CREATOR_MODEL_CBF.m",
+        "CREATOR_MODEL_MRF.m",
+        "CREATOR_MODEL_MRF_RC.m",
+        "CREATOR_MODEL_MRF_RC_Fiber.m",
+        "run_exe.m"
+      ]
+    },
+    {
+      "Path": "HSS_Sec_Database.mat",
+      "Name": "HSS_Sec_Database.mat",
+      "Description": "[data] Contains a structured array with all the cross-section geometric properties based on the AISC hollow structural section cross-section database. Data are stored in imperial units.",
+      "References": []
+    },
+    {
+      "Path": "import_ExcelData.m",
+      "Name": "import_ExcelData.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/get_BU_section_data.m",
+        "private/load_SecData.m",
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "initialize_Project.m",
+      "Name": "initialize_Project.m",
+      "Description": "[function] Initializes the project variables",
+      "References": []
+    },
+    {
+      "Path": "Material_Database.mat",
+      "Name": "Material_Database.mat",
+      "Description": "[data] Contains a structured array with all the mechanical properties of different steel types/grades based on the Voce-Chaboche constitutive plasticity model. Data is stored in imperial units",
+      "References": []
+    },
+    {
+      "Path": "Model_App.mlapp",
+      "Name": "Model_App.mlapp",
+      "Description": "Model Parameters module (GUI)",
+      "References": []
+    },
+    {
+      "Path": "OpenSees.exe",
+      "Name": "OpenSees.exe",
+      "Description": "Application reference/runtime data.",
+      "References": []
+    },
+    {
+      "Path": "private/cent_diff.m",
+      "Name": "cent_diff.m",
+      "Description": "Central-difference SDOF response calculation used for spectrum/intensity processing.",
+      "References": [
+        "private/get_SA_SDoF.m"
+      ]
+    },
+    {
+      "Path": "private/check_status.m",
+      "Name": "check_status.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/read_RunResult.m"
+      ]
+    },
+    {
+      "Path": "private/consolidate_vars.m",
+      "Name": "consolidate_vars.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/copyUIAxes.m",
+      "Name": "copyUIAxes.m",
+      "Description": "use COPYUIAXES to copy the content of a UI axis to a new figure.",
+      "References": []
+    },
+    {
+      "Path": "private/create_video.m",
+      "Name": "create_video.m",
+      "Description": "Generate a set of frames, get each frame from the figure, and then write each frame to the file.",
+      "References": [
+        "private/plot_Frame_Deformed_fig.m",
+        "private/plot_PH_state_fig.m"
+      ]
+    },
+    {
+      "Path": "private/CREATOR_ANALYSIS_par.m",
+      "Name": "CREATOR_ANALYSIS_par.m",
+      "Description": "Open Existing tcl File to Write Appended Code",
+      "References": [
+        "write_Analysis_Eigen.m",
+        "write_Analysis_ELF.m",
+        "write_Analysis_Gravity.m",
+        "write_Analysis_Gravity_BeamUniform.m",
+        "write_Analysis_Pushover.m",
+        "write_Animation.m",
+        "private/write_Analysis_Dynamic_par.m",
+        "private/write_Analysis_Pushover_Tsunami_CDPO.m",
+        "private/write_Analysis_TTH.m"
+      ]
+    },
+    {
+      "Path": "private/CREATOR_MODEL_CBF_par.m",
+      "Name": "CREATOR_MODEL_CBF_par.m",
+      "Description": "Open File to Write Code",
+      "References": [
+        "write_BasicInput.m",
+        "write_BCs.m",
+        "write_BeamSpring_CBF.m",
+        "write_BraceRigidLinks.m",
+        "write_Braces.m",
+        "write_ColumnSpring.m",
+        "write_EGFelements.m",
+        "write_EGFsprings.m",
+        "write_ElasticBeamsColumns.m",
+        "write_FloorLinks.m",
+        "write_GPspring.m",
+        "write_Mass.m",
+        "write_Nodes.m",
+        "write_PreCalculatedGeometry.m",
+        "write_PZelement.m",
+        "write_PZspring.m",
+        "write_Recorders.m",
+        "write_SourceSubroutine.m",
+        "write_SpliceSpring.m",
+        "private/get_IM.m",
+        "private/write_OpenArguments_par.m",
+        "private/write_ResultsFolder_par.m"
+      ]
+    },
+    {
+      "Path": "private/CREATOR_MODEL_MRF_par.m",
+      "Name": "CREATOR_MODEL_MRF_par.m",
+      "Description": "Open File to Write Code",
+      "References": [
+        "write_BasicInput.m",
+        "write_BCs.m",
+        "write_BeamSpring_MRF.m",
+        "write_ColumnSpring.m",
+        "write_EGFelements.m",
+        "write_EGFsprings.m",
+        "write_ElasticBeamsColumns.m",
+        "write_ElasticRBS.m",
+        "write_FloorLinks.m",
+        "write_Mass.m",
+        "write_Nodes.m",
+        "write_PreCalculatedGeometry.m",
+        "write_PZelement.m",
+        "write_PZspring.m",
+        "write_Recorders.m",
+        "write_SourceSubroutine.m",
+        "write_SpliceSpring.m",
+        "private/get_IM.m",
+        "private/write_OpenArguments_par.m",
+        "private/write_ResultsFolder_par.m"
+      ]
+    },
+    {
+      "Path": "private/Execution_Commands_par.m",
+      "Name": "Execution_Commands_par.m",
+      "Description": "Parallel dispatcher for independent dynamic record/realization jobs.",
+      "References": [
+        "CREATOR_ANALYSIS.m",
+        "CREATOR_MODEL_CBF.m",
+        "CREATOR_MODEL_MRF.m",
+        "CREATOR_MODEL_MRF_RC.m",
+        "CREATOR_MODEL_MRF_RC_Fiber.m",
+        "run_exe.m",
+        "private/CREATOR_ANALYSIS_par.m",
+        "private/CREATOR_MODEL_CBF_par.m",
+        "private/CREATOR_MODEL_MRF_par.m",
+        "private/get_Dynamic_Jobs.m",
+        "private/process_EigenAnalysis.m",
+        "private/run_Existing_Tcl.m",
+        "private/run_OpenSees_IDA_par.m",
+        "private/run_OpenSees_par.m",
+        "private/validate_Parallel_Uncertainty.m",
+        "private/write2file_ProjectSummary.m"
+      ]
+    },
+    {
+      "Path": "private/get_all_data.m",
+      "Name": "get_all_data.m",
+      "Description": "Read numeric recorder histories efficiently and validate the result-cache source identity.",
+      "References": [
+        "private/get_Results_Identity.m",
+        "private/read_RecorderData.m"
+      ]
+    },
+    {
+      "Path": "private/get_backbone_Beam.m",
+      "Name": "get_backbone_Beam.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/get_backbone_EEPC.m",
+        "private/get_Model_Beam.m",
+        "private/load_PRConnParams.m",
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "private/get_backbone_Column.m",
+      "Name": "get_backbone_Column.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/get_Model_Column.m",
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "private/get_backbone_EEPC.m",
+      "Name": "get_backbone_EEPC.m",
+      "Description": "This function predicts the full-range moment-rotation backbone curve of extended endplate connections",
+      "References": []
+    },
+    {
+      "Path": "private/get_backbone_markers.m",
+      "Name": "get_backbone_markers.m",
+      "Description": "Get maximum point",
+      "References": [
+        "private/get_Ke_inc.m",
+        "private/get_Ks.m",
+        "private/get_My.m"
+      ]
+    },
+    {
+      "Path": "private/get_backbone_PZ.m",
+      "Name": "get_backbone_PZ.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/get_Model_PZ.m",
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "private/get_BU_section_data.m",
+      "Name": "get_BU_section_data.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/get_Cladding_Tributary_Heights.m",
+      "Name": "get_Cladding_Tributary_Heights.m",
+      "Description": "Return a column of cladding tributary heights for elevated floors.",
+      "References": []
+    },
+    {
+      "Path": "private/get_Col_Axial_Force.m",
+      "Name": "get_Col_Axial_Force.m",
+      "Description": "[function]",
+      "References": [
+        "private/get_Cladding_Tributary_Heights.m",
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/get_Column_Forces.m",
+      "Name": "get_Column_Forces.m",
+      "Description": "Go Inside the TempFolder and Read Column Elements Force Data",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/get_Ds.m",
+      "Name": "get_Ds.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "get_GM_Record.m"
+      ]
+    },
+    {
+      "Path": "private/get_Dynamic_Jobs.m",
+      "Name": "get_Dynamic_Jobs.m",
+      "Description": "Enumerate record/realization jobs, deterministic sampling seeds and unique model/motion/results paths.",
+      "References": []
+    },
+    {
+      "Path": "private/get_Eigen_Vector.m",
+      "Name": "get_Eigen_Vector.m",
+      "Description": "Go inside the results folder and read results",
+      "References": []
+    },
+    {
+      "Path": "private/get_Fiber_Options.m",
+      "Name": "get_Fiber_Options.m",
+      "Description": "Identify fiber steel columns and MRF beams independently for mixed formulations.",
+      "References": []
+    },
+    {
+      "Path": "private/get_FiberMember_Response.m",
+      "Name": "get_FiberMember_Response.m",
+      "Description": "Compute chord rotation, extension, chord-relative end rotation, reference-axis forces and estimated N-M first yielding.",
+      "References": []
+    },
+    {
+      "Path": "private/get_FIV3.m",
+      "Name": "get_FIV3.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "get_GM_Record.m"
+      ]
+    },
+    {
+      "Path": "private/get_GM_Kinematics.m",
+      "Name": "get_GM_Kinematics.m",
+      "Description": "Interpolate imported ground-motion kinematics on the accepted analysis times.",
+      "References": []
+    },
+    {
+      "Path": "private/get_Grid.m",
+      "Name": "get_Grid.m",
+      "Description": "Calculation of Axis Location",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/get_IM.m",
+      "Name": "get_IM.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/get_SA_SDoF.m"
+      ]
+    },
+    {
+      "Path": "private/get_Ke_inc.m",
+      "Name": "get_Ke_inc.m",
+      "Description": "METHOD 3: Deduce Ke value based on the point where the change is the incremental stiffness exceeds 30%",
+      "References": []
+    },
+    {
+      "Path": "private/get_Ks.m",
+      "Name": "get_Ks.m",
+      "Description": "Loop over the different hardening slopes --> from zero slope to 30%Ke slope with an increment of 0.1%Ke",
+      "References": []
+    },
+    {
+      "Path": "private/get_local_XYdata.m",
+      "Name": "get_local_XYdata.m",
+      "Description": "Extract IMK spring or fiber member-end histories for local response plots.",
+      "References": [
+        "private/get_FiberMember_Response.m",
+        "private/get_Fiber_Options.m"
+      ]
+    },
+    {
+      "Path": "private/get_Member_Data.m",
+      "Name": "get_Member_Data.m",
+      "Description": "[function] Gets the basic geomtrical data for all beams, columns, and braces.",
+      "References": [
+        "private/load_SecData.m",
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/get_mod_I_with_shear.m",
+      "Name": "get_mod_I_with_shear.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/get_Model_Beam.m",
+      "Name": "get_Model_Beam.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/get_Model_Column.m",
+      "Name": "get_Model_Column.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/get_Model_PZ.m",
+      "Name": "get_Model_PZ.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/get_My.m",
+      "Name": "get_My.m",
+      "Description": "Get the M-R data for the elastic slope L1",
+      "References": []
+    },
+    {
+      "Path": "private/get_Project_Summary.m",
+      "Name": "get_Project_Summary.m",
+      "Description": "[function] Gets the summary data in text format --> Output variable: SummaryText",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/get_RC_Backbone.m",
+      "Name": "get_RC_Backbone.m",
+      "Description": "This function computes the backbone curve of an RC beam-column",
+      "References": []
+    },
+    {
+      "Path": "private/get_RC_My.m",
+      "Name": "get_RC_My.m",
+      "Description": "This function computes My as per Panagiotakos and Fardis (2001)",
+      "References": []
+    },
+    {
+      "Path": "private/get_Results_Identity.m",
+      "Name": "get_Results_Identity.m",
+      "Description": "Identify recorder sources by folder, run identity and file metadata for cache validation.",
+      "References": []
+    },
+    {
+      "Path": "private/get_SA_SDoF.m",
+      "Name": "get_SA_SDoF.m",
+      "Description": "SDOF solution using Central Difference Method",
+      "References": []
+    },
+    {
+      "Path": "private/get_SAavg.m",
+      "Name": "get_SAavg.m",
+      "Description": "Compute and plot elastic response spectrum",
+      "References": [
+        "get_GM_Record.m",
+        "private/get_SA_SDoF.m"
+      ]
+    },
+    {
+      "Path": "private/get_SDR_Profile.m",
+      "Name": "get_SDR_Profile.m",
+      "Description": "Go inside the results folder and read results",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/get_Section_Database_Index.m",
+      "Name": "get_Section_Database_Index.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/load_SecData.m",
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/get_Section_Index.m",
+      "Name": "get_Section_Index.m",
+      "Description": "Find exactly one trimmed section name in an already loaded database.",
+      "References": []
+    },
+    {
+      "Path": "private/get_Selected_Result_Rows.m",
+      "Name": "get_Selected_Result_Rows.m",
+      "Description": "Map an inclusive ground-motion selection to consecutive summary rows.",
+      "References": []
+    },
+    {
+      "Path": "private/get_T1.m",
+      "Name": "get_T1.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/get_Tsunami_Force.m",
+      "Name": "get_Tsunami_Force.m",
+      "Description": "get_Tsunami_Force evaluates tsunami force according to Bahmanpour et al. (2016)",
+      "References": []
+    },
+    {
+      "Path": "private/get_Tsunami_ForceTH_Breakdown.m",
+      "Name": "get_Tsunami_ForceTH_Breakdown.m",
+      "Description": "NStory        number of stories",
+      "References": []
+    },
+    {
+      "Path": "private/get_Weight_and_Mass.m",
+      "Name": "get_Weight_and_Mass.m",
+      "Description": "Seismic Weight Calculation",
+      "References": [
+        "private/get_Cladding_Tributary_Heights.m",
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/get_Ws.m",
+      "Name": "get_Ws.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/highlight_component.m",
+      "Name": "highlight_component.m",
+      "Description": "[function] Write X-Y plot data to a text file.",
+      "References": []
+    },
+    {
+      "Path": "private/import_ExcelData_RCMRF.m",
+      "Name": "import_ExcelData_RCMRF.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/import_GM_Data.m",
+      "Name": "import_GM_Data.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/is_ResultsCache_Current.m",
+      "Name": "is_ResultsCache_Current.m",
+      "Description": "Reject cached visualization histories when source recorder data have changed.",
+      "References": [
+        "private/get_Results_Identity.m"
+      ]
+    },
+    {
+      "Path": "private/load_PRConnParams.m",
+      "Name": "load_PRConnParams.m",
+      "Description": "For extended endplate connections",
+      "References": []
+    },
+    {
+      "Path": "private/load_SecData.m",
+      "Name": "load_SecData.m",
+      "Description": "[function] Loads the cross-section database based on the member being modeled",
+      "References": [
+        "AISC_WF_Sec_Database.mat",
+        "EURO_I_Sec_Database.mat",
+        "HSS_Sec_Database.mat"
+      ]
+    },
+    {
+      "Path": "private/load_SecData_RC.m",
+      "Name": "load_SecData_RC.m",
+      "Description": "[function] Loads the cross-section database based on the member being modeled",
+      "References": []
+    },
+    {
+      "Path": "private/local_Element_Name.m",
+      "Name": "local_Element_Name.m",
+      "Description": "Map member-end display labels to established local-response keys.",
+      "References": []
+    },
+    {
+      "Path": "private/plot_BMD.m",
+      "Name": "plot_BMD.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/plot_BSF_vs_RDR.m",
+      "Name": "plot_BSF_vs_RDR.m",
+      "Description": "[function]",
+      "References": [
+        "private/get_backbone_markers.m",
+        "private/read_BSF_Histories.m"
+      ]
+    },
+    {
+      "Path": "private/plot_BSF_vs_SDR1.m",
+      "Name": "plot_BSF_vs_SDR1.m",
+      "Description": "[function] Plots the normalized based shear force versus the first-story drift ratio.",
+      "References": [
+        "private/get_backbone_markers.m",
+        "private/read_BSF_Histories.m"
+      ]
+    },
+    {
+      "Path": "private/plot_Collapse_Fragility.m",
+      "Name": "plot_Collapse_Fragility.m",
+      "Description": "[function] Plots the collapse fragility curve based on IDA.",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/plot_EDP_Fragility.m",
+      "Name": "plot_EDP_Fragility.m",
+      "Description": "[function] Plots the fragility curve for a given EDP (SDR, RDR, PFA).",
+      "References": [
+        "private/read_Selected_Profile.m"
+      ]
+    },
+    {
+      "Path": "private/plot_EDP_vs_Realization.m",
+      "Name": "plot_EDP_vs_Realization.m",
+      "Description": "[function] Plots the distribution a given EDP (SDR, RDR, PFA) for the analyzed realizations as part of Monte Carlo smulation.",
+      "References": [
+        "private/get_Selected_Result_Rows.m"
+      ]
+    },
+    {
+      "Path": "private/plot_Eigen_Vectors.m",
+      "Name": "plot_Eigen_Vectors.m",
+      "Description": "[function] Plots the profile of Eigen vectors for each mode period.",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/plot_FiberMember_Ends.m",
+      "Name": "plot_FiberMember_Ends.m",
+      "Description": "Show persistent estimated first-yield states at fiber member ends; no IMK capping/failure classification.",
+      "References": [
+        "private/get_FiberMember_Response.m"
+      ]
+    },
+    {
+      "Path": "private/plot_Frame.m",
+      "Name": "plot_Frame.m",
+      "Description": "[function] Plots the frame numerical model elements for an interactive visualization experience.",
+      "References": [
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "private/plot_Frame_Deformed.m",
+      "Name": "plot_Frame_Deformed.m",
+      "Description": "[function] Plots the deformed frame numerical model elements for an interactive visualization experience.",
+      "References": [
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "private/plot_Frame_Deformed_fig.m",
+      "Name": "plot_Frame_Deformed_fig.m",
+      "Description": "[Column_Index, Beam_Index, Brace_Index, XSecID] = get_Section_Database_Index(FrameType, NStory, NBay, MF_COLUMNS, MF_BEAMS, BRACES, Units);",
+      "References": [
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "private/plot_IDA.m",
+      "Name": "plot_IDA.m",
+      "Description": "[function] Plots the IDA curves (i.e., seismic intensity vs SDR, vsRDR and vs PFA).",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/plot_Local_Get_DataColIndx.m",
+      "Name": "plot_Local_Get_DataColIndx.m",
+      "Description": "[function] Gets the index of the data column being plotted from the imported results output file.",
+      "References": []
+    },
+    {
+      "Path": "private/plot_Local_Get_Labels.m",
+      "Name": "plot_Local_Get_Labels.m",
+      "Description": "[function] Gets the X and Y axes labels for the element response being plotted.",
+      "References": [
+        "private/get_Fiber_Options.m"
+      ]
+    },
+    {
+      "Path": "private/plot_Local_Get_RootName.m",
+      "Name": "plot_Local_Get_RootName.m",
+      "Description": "[function] Gets the root name of the output file being imported to be plotted.",
+      "References": []
+    },
+    {
+      "Path": "private/plot_Local_Get_XYdata.m",
+      "Name": "plot_Local_Get_XYdata.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/plot_MRF_with_labels.m",
+      "Name": "plot_MRF_with_labels.m",
+      "Description": "[Column_Index, Beam_Index, Brace_Index, XSecID] = get_Section_Database_Index();",
+      "References": [
+        "private/load_SecData.m",
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/plot_PH_state.m",
+      "Name": "plot_PH_state.m",
+      "Description": "Draw IMK hinge states, fiber member-end first-yield indicators and panel-zone states.",
+      "References": [
+        "private/get_backbone_Beam.m",
+        "private/get_backbone_Column.m",
+        "private/get_backbone_PZ.m",
+        "private/get_Fiber_Options.m",
+        "private/plot_FiberMember_Ends.m"
+      ]
+    },
+    {
+      "Path": "private/plot_PH_state_fig.m",
+      "Name": "plot_PH_state_fig.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/get_Fiber_Options.m",
+        "private/plot_PH_state.m"
+      ]
+    },
+    {
+      "Path": "private/plot_Profile_Drift.m",
+      "Name": "plot_Profile_Drift.m",
+      "Description": "Go inside the results folder and read results",
+      "References": []
+    },
+    {
+      "Path": "private/plot_Profile_PFA.m",
+      "Name": "plot_Profile_PFA.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/plot_Response_Profiles.m",
+        "private/read_Selected_Profile.m"
+      ]
+    },
+    {
+      "Path": "private/plot_Profile_PFV.m",
+      "Name": "plot_Profile_PFV.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/plot_Response_Profiles.m",
+        "private/read_Selected_Profile.m"
+      ]
+    },
+    {
+      "Path": "private/plot_Profile_RDR.m",
+      "Name": "plot_Profile_RDR.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/plot_Response_Profiles.m",
+        "private/read_Selected_Profile.m"
+      ]
+    },
+    {
+      "Path": "private/plot_Profile_SDR.m",
+      "Name": "plot_Profile_SDR.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/plot_Response_Profiles.m",
+        "private/read_Selected_Profile.m"
+      ]
+    },
+    {
+      "Path": "private/plot_Profile_SSF.m",
+      "Name": "plot_Profile_SSF.m",
+      "Description": "Go inside the results folder and read results",
+      "References": [
+        "private/read_RecorderData.m",
+        "private/plot_Response_Profiles.m"
+      ]
+    },
+    {
+      "Path": "private/plot_Profile_SSF_PO.m",
+      "Name": "plot_Profile_SSF_PO.m",
+      "Description": "Go inside the results folder and read results",
+      "References": []
+    },
+    {
+      "Path": "private/plot_Response_Profiles.m",
+      "Name": "plot_Response_Profiles.m",
+      "Description": "Distinguish stopped runs; compute the median using all available responses.",
+      "References": []
+    },
+    {
+      "Path": "private/plot_SDR_Profile.m",
+      "Name": "plot_SDR_Profile.m",
+      "Description": "[function] Plots the maximum SDR profile (along the building height)",
+      "References": []
+    },
+    {
+      "Path": "private/populate_Developer_Tree.m",
+      "Name": "populate_Developer_Tree.m",
+      "Description": "Current workflow map plus a complete module index; JSON supports deployment.",
+      "References": [
+        "FM2D_Code_Index.json"
+      ]
+    },
+    {
+      "Path": "private/process_EigenAnalysis.m",
+      "Name": "process_EigenAnalysis.m",
+      "Description": "Read the Mode Shapes",
+      "References": []
+    },
+    {
+      "Path": "private/read_Analysis_Data.m",
+      "Name": "read_Analysis_Data.m",
+      "Description": "Read Story Drifts",
+      "References": [
+        "private/get_GM_Kinematics.m",
+        "private/get_Absolute_Acceleration_Peak.m",
+        "private/read_RecorderData.m"
+      ]
+    },
+    {
+      "Path": "private/read_Developer_Variables.m",
+      "Name": "read_Developer_Variables.m",
+      "Description": "Read the full four-column dictionary; no fixed row limit or Excel automation.",
+      "References": [
+        "Variable_Database.xlsx"
+      ]
+    },
+    {
+      "Path": "private/read_Incomplete_Profile.m",
+      "Name": "read_Incomplete_Profile.m",
+      "Description": "Recover available response from complete recorder lines in a stopped run.",
+      "References": [
+        "private/get_GM_Kinematics.m",
+        "private/get_Absolute_Acceleration_Peak.m"
+      ]
+    },
+    {
+      "Path": "private/read_RunOutcome.m",
+      "Name": "read_RunOutcome.m",
+      "Description": "Validate run identity, analysis stage and completed/collapse/nonconvergence/timeout progress.",
+      "References": []
+    },
+    {
+      "Path": "private/read_RunResult.m",
+      "Name": "read_RunResult.m",
+      "Description": "Compatibility entry point for callers using the former reader name.",
+      "References": [
+        "private/read_RunOutcome.m"
+      ]
+    },
+    {
+      "Path": "private/read_Selected_Profile.m",
+      "Name": "read_Selected_Profile.m",
+      "Description": "Read selected dynamic profile results, including available incomplete-run data.",
+      "References": [
+        "private/get_Selected_Result_Rows.m",
+        "private/read_Incomplete_Profile.m"
+      ]
+    },
+    {
+      "Path": "private/readnGet_PFAmax.m",
+      "Name": "readnGet_PFAmax.m",
+      "Description": "Go inside the results folder and read data",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/readnGet_RDRmax.m",
+      "Name": "readnGet_RDRmax.m",
+      "Description": "Go inside the results folder and read results",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/readnGet_SDRmax.m",
+      "Name": "readnGet_SDRmax.m",
+      "Description": "Go inside the results folder and read results",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/recover_Dynamic_PartialResults.m",
+      "Name": "recover_Dynamic_PartialResults.m",
+      "Description": "Recover available response peaks and metadata from interrupted dynamic runs.",
+      "References": [
+        "private/get_Dynamic_Jobs.m",
+        "private/save_Results_Dynamic.m"
+      ]
+    },
+    {
+      "Path": "private/run_Dynamic_Job.m",
+      "Name": "run_Dynamic_Job.m",
+      "Description": "Own one job's motion input, engine process, recorder output and run-result metadata.",
+      "References": [
+        "run_exe.m",
+        "private/save_RunResult.m"
+      ]
+    },
+    {
+      "Path": "private/run_Existing_Tcl.m",
+      "Name": "run_Existing_Tcl.m",
+      "Description": "Resolve user-owned models in the project folder first; execute without regeneration or deleting Tcl models. Parallel IDA run-only is rejected.",
+      "References": [
+        "run_exe.m",
+        "private/get_Dynamic_Jobs.m",
+        "private/process_EigenAnalysis.m",
+        "private/run_OpenSees.m",
+        "private/run_OpenSees_par.m"
+      ]
+    },
+    {
+      "Path": "private/run_OpenSees.m",
+      "Name": "run_OpenSees.m",
+      "Description": "Executes Analysis Procedures (e.g., Pushover, Response-History and IDA) in OpenSEES",
+      "References": [
+        "run_exe.m",
+        "private/get_Dynamic_Jobs.m",
+        "private/read_Analysis_Data.m",
+        "private/save_Increment_Data.m",
+        "private/save_Results_Dynamic.m",
+        "private/save_Results_IDA.m",
+        "private/save_Results_TTH.m",
+        "private/show_Scope_Dynamic.m",
+        "private/show_Scope_IDA.m",
+        "private/show_Status_Dynamic.m"
+      ]
+    },
+    {
+      "Path": "private/run_OpenSees_IDA_par.m",
+      "Name": "run_OpenSees_IDA_par.m",
+      "Description": "Executes Analysis Procedures (e.g., Pushover, Response-History and IDA) in OpenSEES",
+      "References": [
+        "private/CREATOR_ANALYSIS_par.m",
+        "private/CREATOR_MODEL_MRF_par.m",
+        "OpenSees.exe"
+      ]
+    },
+    {
+      "Path": "private/run_OpenSees_par.m",
+      "Name": "run_OpenSees_par.m",
+      "Description": "Run independent GM/realization jobs with process workers and isolated files.",
+      "References": [
+        "private/get_Dynamic_Jobs.m",
+        "private/run_Dynamic_Job.m",
+        "private/save_Results_Dynamic.m",
+        "private/validate_Parallel_Uncertainty.m"
+      ]
+    },
+    {
+      "Path": "private/run_Process_WithDeadline.m",
+      "Name": "run_Process_WithDeadline.m",
+      "Description": "Capture child-process output, locate installed Tcl libraries and enforce process deadlines without changing the parent environment.",
+      "References": []
+    },
+    {
+      "Path": "private/save_Increment_Data.m",
+      "Name": "save_Increment_Data.m",
+      "Description": "Save SA level in Storage Vector \"SA\"",
+      "References": []
+    },
+    {
+      "Path": "private/save_Results_Dynamic.m",
+      "Name": "save_Results_Dynamic.m",
+      "Description": "Timeouts keep their row and outcome, without reading force-killed recorders.",
+      "References": [
+        "private/get_GM_Kinematics.m",
+        "private/get_Absolute_Acceleration_Peak.m",
+        "private/read_RecorderData.m"
+      ]
+    },
+    {
+      "Path": "private/save_Results_IDA.m",
+      "Name": "save_Results_IDA.m",
+      "Description": "Delete All OpenSEES Output Files",
+      "References": []
+    },
+    {
+      "Path": "private/save_Results_TTH.m",
+      "Name": "save_Results_TTH.m",
+      "Description": "Go inside the results folder and read results",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/save_RunResult.m",
+      "Name": "save_RunResult.m",
+      "Description": "Save validated run metadata alongside its ground-motion recorder output.",
+      "References": []
+    },
+    {
+      "Path": "private/show_RunCompletion.m",
+      "Name": "show_RunCompletion.m",
+      "Description": "Display normal completion or retained partial pushover results at the runtime limit.",
+      "References": []
+    },
+    {
+      "Path": "private/show_Scope_Dynamic.m",
+      "Name": "show_Scope_Dynamic.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/show_Scope_IDA.m",
+      "Name": "show_Scope_IDA.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/show_Status_Dynamic.m",
+      "Name": "show_Status_Dynamic.m",
+      "Description": "Clear Window and Display Current GM data",
+      "References": []
+    },
+    {
+      "Path": "private/tightfig.m",
+      "Name": "tightfig.m",
+      "Description": "tightfig: Alters a figure so that it has the minimum size necessary to",
+      "References": []
+    },
+    {
+      "Path": "private/v2struct.m",
+      "Name": "v2struct.m",
+      "Description": "v2struct Pack/Unpack Variables to/from a scalar structure.",
+      "References": []
+    },
+    {
+      "Path": "private/validate_Parallel_Uncertainty.m",
+      "Name": "validate_Parallel_Uncertainty.m",
+      "Description": "Allow parallel uncertainty only for the supported private steel dynamic analyses.",
+      "References": []
+    },
+    {
+      "Path": "private/write2file_PlotData.m",
+      "Name": "write2file_PlotData.m",
+      "Description": "[function] Write X-Y plot data to a text file.",
+      "References": []
+    },
+    {
+      "Path": "private/write2file_ProjectSummary.m",
+      "Name": "write2file_ProjectSummary.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/write_Analysis_Dynamic_par.m",
+      "Name": "write_Analysis_Dynamic_par.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/write_Analysis_Pushover_Tsunami_CDPO.m",
+      "Name": "write_Analysis_Pushover_Tsunami_CDPO.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/write_Analysis_TTH.m",
+      "Name": "write_Analysis_TTH.m",
+      "Description": "Generate floor force history files",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "private/write_BCs_FiberFrame.m",
+      "Name": "write_BCs_FiberFrame.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/write_BeamsColumns_FiberFrame.m",
+      "Name": "write_BeamsColumns_FiberFrame.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/load_SecData_RC.m"
+      ]
+    },
+    {
+      "Path": "private/write_BeamSpring_MRF_RC.m",
+      "Name": "write_BeamSpring_MRF_RC.m",
+      "Description": "[function] writes Tcl code lines for the main frame beam springs",
+      "References": [
+        "private/load_SecData_RC.m"
+      ]
+    },
+    {
+      "Path": "private/write_ColumnSpring_RC.m",
+      "Name": "write_ColumnSpring_RC.m",
+      "Description": "[function] writes Tcl code lines for the main frame column springs",
+      "References": [
+        "private/get_Col_Axial_Force.m",
+        "private/load_SecData_RC.m"
+      ]
+    },
+    {
+      "Path": "private/write_EGFelements_RC.m",
+      "Name": "write_EGFelements_RC.m",
+      "Description": "[function] writes Tcl code lines for the EGF's elastic beam and column elements",
+      "References": [
+        "private/load_SecData_RC.m"
+      ]
+    },
+    {
+      "Path": "private/write_EGFsprings_RC.m",
+      "Name": "write_EGFsprings_RC.m",
+      "Description": "[function] writes Tcl code lines for the EGF's beam and column springs",
+      "References": [
+        "private/load_SecData_RC.m"
+      ]
+    },
+    {
+      "Path": "private/write_ElasticBeamsColumns_RC.m",
+      "Name": "write_ElasticBeamsColumns_RC.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/load_SecData_RC.m"
+      ]
+    },
+    {
+      "Path": "private/write_Error.m",
+      "Name": "write_Error.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/write_FiberMember_Recorders.m",
+      "Name": "write_FiberMember_Recorders.m",
+      "Description": "Record physical member-end nodes and geometry; reuse rigid end-spring forces, including spliced column portions.",
+      "References": [
+        "private/get_Fiber_Options.m",
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "private/write_FloorLinks_FiberFrame.m",
+      "Name": "write_FloorLinks_FiberFrame.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/write_OpenArguments_par.m",
+      "Name": "write_OpenArguments_par.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "private/write_PZ_RC.m",
+      "Name": "write_PZ_RC.m",
+      "Description": "[function] writes Tcl code lines for panel zone elements and spring.",
+      "References": [
+        "private/load_SecData_RC.m"
+      ]
+    },
+    {
+      "Path": "private/write_ResultsFolder_par.m",
+      "Name": "write_ResultsFolder_par.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "Project_Summary_App.mlapp",
+      "Name": "Project_Summary_App.mlapp",
+      "Description": "[GUI] Display the summary data text",
+      "References": []
+    },
+    {
+      "Path": "read_FM2D_RunOutcome.m",
+      "Name": "read_FM2D_RunOutcome.m",
+      "Description": "Accept usable static nonconvergence outcomes; reject other incomplete runs.",
+      "References": []
+    },
+    {
+      "Path": "run_exe.m",
+      "Name": "run_exe.m",
+      "Description": "Write an isolated run driver, launch OpenSees and validate its terminal outcome.",
+      "References": [
+        "private/read_RunOutcome.m",
+        "private/run_Process_WithDeadline.m",
+        "FM2D_RunProtocol.tcl",
+        "OpenSees.exe"
+      ]
+    },
+    {
+      "Path": "Solver_Dynamic.tcl",
+      "Name": "Solver_Dynamic.tcl",
+      "Description": "Adaptive transient solver with recovery and a maximum step capped by the configured user step.",
+      "References": [
+        "Check_SDRlimit.tcl",
+        "FM2D_RunProtocol.tcl"
+      ]
+    },
+    {
+      "Path": "Solver_Static.tcl",
+      "Name": "Solver_Static.tcl",
+      "Description": "Static displacement-control solver with convergence recovery and partial-result outcomes.",
+      "References": [
+        "FM2D_RunProtocol.tcl"
+      ]
+    },
+    {
+      "Path": "Spring_Column_HSS.tcl",
+      "Name": "Spring_Column_HSS.tcl",
+      "Description": "Spring_Column_HSS.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_Column_WideFlange.tcl",
+      "Name": "Spring_Column_WideFlange.tcl",
+      "Description": "Spring_Column_WideFlange.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_Connection_FEPC.tcl",
+      "Name": "Spring_Connection_FEPC.tcl",
+      "Description": "Spring_Connection_FEPC.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_Connection_FullyRigid.tcl",
+      "Name": "Spring_Connection_FullyRigid.tcl",
+      "Description": "Spring_Connection_FullyRigid.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_Connection_ShearTab.tcl",
+      "Name": "Spring_Connection_ShearTab.tcl",
+      "Description": "Spring_Connection_ShearTab.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_Connection_SR_EEPC.tcl",
+      "Name": "Spring_Connection_SR_EEPC.tcl",
+      "Description": "Spring_Connection_SR_EEPC.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_Elastic.tcl",
+      "Name": "Spring_Elastic.tcl",
+      "Description": "Spring_Elastic.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_Gusset.tcl",
+      "Name": "Spring_Gusset.tcl",
+      "Description": "Spring_Gusset.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_Gusset_FB.tcl",
+      "Name": "Spring_Gusset_FB.tcl",
+      "Description": "Spring_Gusset_FB.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_IMK.tcl",
+      "Name": "Spring_IMK.tcl",
+      "Description": "Spring_IMK.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_IMK_RC.tcl",
+      "Name": "Spring_IMK_RC.tcl",
+      "Description": "Spring_IMK+RC.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_PZ.tcl",
+      "Name": "Spring_PZ.tcl",
+      "Description": "Spring_PZ.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_Rigid.tcl",
+      "Name": "Spring_Rigid.tcl",
+      "Description": "Spring_Rigid.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_Splice.tcl",
+      "Name": "Spring_Splice.tcl",
+      "Description": "Spring_Splice.tcl",
+      "References": []
+    },
+    {
+      "Path": "Spring_Zero.tcl",
+      "Name": "Spring_Zero.tcl",
+      "Description": "Spring_Zero.tcl",
+      "References": []
+    },
+    {
+      "Path": "Tip_App.mlapp",
+      "Name": "Tip_App.mlapp",
+      "Description": "[GUI] Window for showing tips and loading messages",
+      "References": []
+    },
+    {
+      "Path": "TypeMessage_App.mlapp",
+      "Name": "TypeMessage_App.mlapp",
+      "Description": "[GUI] Project units and frame type selection",
+      "References": []
+    },
+    {
+      "Path": "Uncertainty_App.mlapp",
+      "Name": "Uncertainty_App.mlapp",
+      "Description": "[GUI]",
+      "References": []
+    },
+    {
+      "Path": "Variable_Database.xlsx",
+      "Name": "Variable_Database.xlsx",
+      "Description": "Four-column variable reference loaded dynamically by the Developers app.",
+      "References": []
+    },
+    {
+      "Path": "Visualize_App.mlapp",
+      "Name": "Visualize_App.mlapp",
+      "Description": "[GUI] Visulaize structural response data options",
+      "References": [
+        "Visualize_FD_App.mlapp",
+        "Visualize_Local_App.mlapp",
+        "Visualize_PH_Progression_App.mlapp",
+        "Visualize_Response_Progression_App.mlapp",
+        "private/get_all_data.m",
+        "private/get_Fiber_Options.m",
+        "private/is_ResultsCache_Current.m",
+        "private/plot_BSF_vs_RDR.m",
+        "private/plot_BSF_vs_SDR1.m",
+        "private/plot_Collapse_Fragility.m",
+        "private/plot_EDP_Fragility.m",
+        "private/plot_EDP_vs_Realization.m",
+        "private/plot_Eigen_Vectors.m",
+        "private/plot_IDA.m",
+        "private/plot_Profile_Drift.m",
+        "private/plot_Profile_PFA.m",
+        "private/plot_Profile_PFV.m",
+        "private/plot_Profile_RDR.m",
+        "private/plot_Profile_SDR.m",
+        "private/plot_Profile_SSF.m",
+        "private/save_Results_Dynamic.m",
+        "private/write_Error.m"
+      ]
+    },
+    {
+      "Path": "Visualize_FD_App.mlapp",
+      "Name": "Visualize_FD_App.mlapp",
+      "Description": "Properties that correspond to app components",
+      "References": [
+        "private/copyUIAxes.m",
+        "private/plot_BMD.m",
+        "private/plot_BSF_vs_SDR1.m",
+        "private/plot_Frame_Deformed.m",
+        "private/write_Error.m"
+      ]
+    },
+    {
+      "Path": "Visualize_GM_App.mlapp",
+      "Name": "Visualize_GM_App.mlapp",
+      "Description": "Properties that correspond to app components",
+      "References": [
+        "get_GM_Record.m",
+        "private/get_Ds.m",
+        "private/get_FIV3.m",
+        "private/get_SAavg.m"
+      ]
+    },
+    {
+      "Path": "Visualize_Local_App.mlapp",
+      "Name": "Visualize_Local_App.mlapp",
+      "Description": "Properties that correspond to app components",
+      "References": [
+        "private/copyUIAxes.m",
+        "private/get_Fiber_Options.m",
+        "private/get_local_XYdata.m",
+        "private/highlight_component.m",
+        "private/local_Element_Name.m",
+        "private/plot_Frame.m",
+        "private/plot_Local_Get_DataColIndx.m",
+        "private/plot_Local_Get_Labels.m",
+        "private/plot_Local_Get_RootName.m",
+        "private/write2file_PlotData.m",
+        "private/write_Error.m"
+      ]
+    },
+    {
+      "Path": "Visualize_PH_Progression_App.mlapp",
+      "Name": "Visualize_PH_Progression_App.mlapp",
+      "Description": "Properties that correspond to app components",
+      "References": [
+        "private/copyUIAxes.m",
+        "private/create_video.m",
+        "private/get_Fiber_Options.m",
+        "private/plot_BSF_vs_SDR1.m",
+        "private/plot_Frame_Deformed.m",
+        "private/plot_PH_state.m"
+      ]
+    },
+    {
+      "Path": "Visualize_Response_Progression_App.mlapp",
+      "Name": "Visualize_Response_Progression_App.mlapp",
+      "Description": "Properties that correspond to app components",
+      "References": [
+        "private/get_Fiber_Options.m",
+        "private/get_local_XYdata.m",
+        "private/local_Element_Name.m",
+        "private/plot_BSF_vs_SDR1.m",
+        "private/plot_Local_Get_DataColIndx.m",
+        "private/plot_Local_Get_Labels.m",
+        "private/plot_Local_Get_RootName.m",
+        "private/write_Error.m"
+      ]
+    },
+    {
+      "Path": "write_Analysis_Dynamic.m",
+      "Name": "write_Analysis_Dynamic.m",
+      "Description": "[function] writes Tcl code lines for the dynamic analysis",
+      "References": []
+    },
+    {
+      "Path": "write_Analysis_Eigen.m",
+      "Name": "write_Analysis_Eigen.m",
+      "Description": "[function] writes Tcl code lines for the Eigen value analysis",
+      "References": []
+    },
+    {
+      "Path": "write_Analysis_ELF.m",
+      "Name": "write_Analysis_ELF.m",
+      "Description": "[function] writes Tcl code lines for the equivelant lateral force analysis",
+      "References": []
+    },
+    {
+      "Path": "write_Analysis_Gravity.m",
+      "Name": "write_Analysis_Gravity.m",
+      "Description": "[function] writes Tcl code lines for the gravity load application",
+      "References": [
+        "private/get_Cladding_Tributary_Heights.m",
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "write_Analysis_Gravity_BeamUniform.m",
+      "Name": "write_Analysis_Gravity_BeamUniform.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/get_Cladding_Tributary_Heights.m",
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "write_Analysis_Pushover.m",
+      "Name": "write_Analysis_Pushover.m",
+      "Description": "[function] writes Tcl code lines for the static pushover analysis",
+      "References": [
+        "Solver_Static.tcl"
+      ]
+    },
+    {
+      "Path": "write_Animation.m",
+      "Name": "write_Animation.m",
+      "Description": "[function] writes Tcl code lines for the deformed shape animation",
+      "References": []
+    },
+    {
+      "Path": "write_BasicInput.m",
+      "Name": "write_BasicInput.m",
+      "Description": "[function] writes Tcl code lines for materials, geomtric transformation and modeling uncertainty.",
+      "References": [
+        "Material_Database.mat"
+      ]
+    },
+    {
+      "Path": "write_BCs.m",
+      "Name": "write_BCs.m",
+      "Description": "[function] writes Tcl code lines for the model boundary conditions",
+      "References": []
+    },
+    {
+      "Path": "write_BeamSpring_CBF.m",
+      "Name": "write_BeamSpring_CBF.m",
+      "Description": "[function] writes Tcl code lines for the main frame beam springs",
+      "References": [
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "write_BeamSpring_MRF.m",
+      "Name": "write_BeamSpring_MRF.m",
+      "Description": "[function] writes Tcl code lines for the main frame beam springs",
+      "References": [
+        "private/load_PRConnParams.m",
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "write_BraceLinks_FB.m",
+      "Name": "write_BraceLinks_FB.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "write_BraceRigidLinks.m",
+      "Name": "write_BraceRigidLinks.m",
+      "Description": "[function] writes Tcl code lines for the brace gusset plates' rigid link elements",
+      "References": []
+    },
+    {
+      "Path": "write_Braces.m",
+      "Name": "write_Braces.m",
+      "Description": "[function] writes Tcl code lines for brace elements",
+      "References": [
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "write_ColumnSpring.m",
+      "Name": "write_ColumnSpring.m",
+      "Description": "[function] writes Tcl code lines for the main frame column springs",
+      "References": [
+        "private/get_Col_Axial_Force.m",
+        "private/get_Section_Index.m",
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "write_EGFelements.m",
+      "Name": "write_EGFelements.m",
+      "Description": "[function] writes Tcl code lines for the EGF's elastic beam and column elements",
+      "References": [
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "write_EGFelements_FiberFrame.m",
+      "Name": "write_EGFelements_FiberFrame.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/load_SecData_RC.m"
+      ]
+    },
+    {
+      "Path": "write_EGFsprings.m",
+      "Name": "write_EGFsprings.m",
+      "Description": "[function] writes Tcl code lines for the EGF's beam and column springs",
+      "References": [
+        "private/load_PRConnParams.m",
+        "private/load_SecData.m",
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "write_EGFsprings_FiberFrame.m",
+      "Name": "write_EGFsprings_FiberFrame.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/v2struct.m"
+      ]
+    },
+    {
+      "Path": "write_ElasticBeamsColumns.m",
+      "Name": "write_ElasticBeamsColumns.m",
+      "Description": "[function] writes Tcl code lines for the main frame's elastic beam and column elements",
+      "References": [
+        "private/get_mod_I_with_shear.m",
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "write_ElasticRBS.m",
+      "Name": "write_ElasticRBS.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/get_mod_I_with_shear.m",
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "write_FiberGP.m",
+      "Name": "write_FiberGP.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "write_FloorLinks.m",
+      "Name": "write_FloorLinks.m",
+      "Description": "[function] writes Tcl code lines for EGF-to-MF floor link elements",
+      "References": []
+    },
+    {
+      "Path": "write_GPspring.m",
+      "Name": "write_GPspring.m",
+      "Description": "[function] writes Tcl code lines for gusset plate springs",
+      "References": [
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "write_GPspring_Rigid.m",
+      "Name": "write_GPspring_Rigid.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "write_Mass.m",
+      "Name": "write_Mass.m",
+      "Description": "[function] writes Tcl code lines for the nodal mass assignment",
+      "References": [
+        "private/get_Cladding_Tributary_Heights.m"
+      ]
+    },
+    {
+      "Path": "write_Mass_FiberFrame.m",
+      "Name": "write_Mass_FiberFrame.m",
+      "Description": "MATLAB source module.",
+      "References": [
+        "private/get_Cladding_Tributary_Heights.m"
+      ]
+    },
+    {
+      "Path": "write_Nodes.m",
+      "Name": "write_Nodes.m",
+      "Description": "[function] writes Tcl code lines for model nodes",
+      "References": [
+        "private/load_SecData.m",
+        "private/load_SecData_RC.m"
+      ]
+    },
+    {
+      "Path": "write_Nodes_FiberFrame.m",
+      "Name": "write_Nodes_FiberFrame.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "write_OpenArguments.m",
+      "Name": "write_OpenArguments.m",
+      "Description": "[function] writes Tcl code lines for the opening arguments of the model.",
+      "References": []
+    },
+    {
+      "Path": "write_PreCalculatedGeometry.m",
+      "Name": "write_PreCalculatedGeometry.m",
+      "Description": "[function]",
+      "References": [
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "write_PZelement.m",
+      "Name": "write_PZelement.m",
+      "Description": "[function] writes Tcl code lines for panel zone rigid elements",
+      "References": [
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "write_PZspring.m",
+      "Name": "write_PZspring.m",
+      "Description": "[function] writes Tcl code lines for panel zone springs",
+      "References": [
+        "private/load_SecData.m"
+      ]
+    },
+    {
+      "Path": "write_Recorders.m",
+      "Name": "write_Recorders.m",
+      "Description": "[function] writes Tcl code lines for the recorders data",
+      "References": [
+        "private/get_Fiber_Options.m",
+        "private/write_FiberMember_Recorders.m"
+      ]
+    },
+    {
+      "Path": "write_Recorders_FiberFrame.m",
+      "Name": "write_Recorders_FiberFrame.m",
+      "Description": "MATLAB source module.",
+      "References": []
+    },
+    {
+      "Path": "write_ResultsFolder.m",
+      "Name": "write_ResultsFolder.m",
+      "Description": "[function] writes Tcl code lines for creating the results folders",
+      "References": []
+    },
+    {
+      "Path": "write_SourceSubroutine.m",
+      "Name": "write_SourceSubroutine.m",
+      "Description": "[function] writes Tcl code lines for sourcing the required subroutines (procedures)",
+      "References": [
+        "Construct_Brace.tcl",
+        "Construct_FiberBeam.tcl",
+        "Construct_FiberColumn.tcl",
+        "Construct_Panel_Cross.tcl",
+        "Construct_Panel_RC.tcl",
+        "Construct_Panel_Rectangle.tcl",
+        "DisplayModel3D.tcl",
+        "DisplayPlane.tcl",
+        "Fiber_CHSS.tcl",
+        "Fiber_GP.tcl",
+        "Fiber_RC_Rectangular.tcl",
+        "Fiber_RHSS.tcl",
+        "Fiber_WF.tcl",
+        "FM2D_RunProtocol.tcl",
+        "Generate_lognrmrand.tcl",
+        "Solver_Dynamic.tcl",
+        "Spring_Column_WideFlange.tcl",
+        "Spring_Connection_FEPC.tcl",
+        "Spring_Connection_FullyRigid.tcl",
+        "Spring_Connection_ShearTab.tcl",
+        "Spring_Connection_SR_EEPC.tcl",
+        "Spring_Gusset.tcl",
+        "Spring_Gusset_FB.tcl",
+        "Spring_IMK_RC.tcl",
+        "Spring_PZ.tcl",
+        "Spring_Rigid.tcl",
+        "Spring_Zero.tcl"
+      ]
+    },
+    {
+      "Path": "write_SpliceSpring.m",
+      "Name": "write_SpliceSpring.m",
+      "Description": "[function] writes Tcl code lines for column splice connection springs",
+      "References": [
+        "private/get_Weight_and_Mass.m"
+      ]
+    },
+    {
+      "Path": "private/read_BSF_Histories.m",
+      "Name": "read_BSF_Histories.m",
+      "Description": "Read the common complete prefix of response and base-force recorders without padding unequal tails.",
+      "References": []
+    },
+    {
+      "Path": "private/read_Excel_BuildingData.m",
+      "Name": "read_Excel_BuildingData.m",
+      "Description": "Read the selected building workbook by full path without changing working directory or requiring Excel automation.",
+      "References": []
+    },
+    {
+      "Path": "private/read_RecorderData.m",
+      "Name": "read_RecorderData.m",
+      "Description": "Read complete numeric OpenSees recorder rows without format detection or a worker pool.",
+      "References": []
+    },
+    {
+      "Path": "private/get_Absolute_Acceleration_Peak.m",
+      "Name": "get_Absolute_Acceleration_Peak.m",
+      "Description": "Peak absolute acceleration over the union of recorded response times and ground-motion knots, including stopped-run windows.",
+      "References": [
+        "private/get_GM_Kinematics.m"
+      ]
+    }
+  ]
+}

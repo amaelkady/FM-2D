@@ -106,8 +106,8 @@ clear cleanup % Close the driver before OpenSees reads it.
 % Preserve the caller's working directory for existing model-relative paths.
 % The supervisor captures output and terminates this child on timeout.
 exe = fullfile(mainDir, 'OpenSees.exe');
-% Let Tcl close recorder streams before the hard stop (final pushover only).
-processLimit = timeoutSeconds + 2*double(allowStaticTimeout);
+% Allow Tcl to flush recorder streams at the deadline before a hard stop.
+processLimit = timeoutSeconds + 2;
 try
     ProcessResult = run_Process_WithDeadline( ...
         exe, ['"' driver '"'], pwd, processLimit, ...

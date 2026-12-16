@@ -143,6 +143,9 @@ if AnalysisTypeID~=1
                 else
                     ElemID01=600000+1000*Story+100*Axis+01;
                     fprintf(INP,'recorder Element -file $MainFolder/$SubFolder/%s%d%d.out -ele %7d force; ',FILENAME.Column,Story,Axis,ElemID01);
+                    % Retain the lower segment file and record the physical top separately.
+                    ElemID02=600000+1000*Story+100*Axis+02;
+                    fprintf(INP,'recorder Element -file $MainFolder/$SubFolder/%s%d%dT.out -ele %7d force; ',FILENAME.Column,Story,Axis,ElemID02);
                 end
             end
             fprintf(INP,'\n');

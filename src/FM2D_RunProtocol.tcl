@@ -25,7 +25,7 @@ proc FM2D_WriteStatus {state stage reached target message} {
 proc FM2D_BeginStage {stage} {
     global FM2D_Stage FM2D_Outcome
     set FM2D_Stage $stage
-    unset -nocomplain FM2D_Outcome ::FM2D_StaticControl ::FM2D_StaticProgress
+    unset -nocomplain FM2D_Outcome ::FM2D_StaticControl ::FM2D_StaticProgress ::FM2D_LastStaticCheckpoint
     FM2D_WriteStatus STARTED $stage 0 0 "Analysis in progress"
     FM2D_CheckDeadline
 }
@@ -57,9 +57,10 @@ proc FM2D_RunModel {modelFile} {
     if {[catch {uplevel #0 [list source $modelFile]; FM2D_CheckDeadline} message options]} {
         set state FAILED
         if {[dict exists $options -errorcode] && [dict get $options -errorcode] eq "FM2D TIMEOUT"} {set state TIMEOUT}
+        # Flush accepted dynamic/static rows before the supervisor hard stop.
+        if {$state eq "TIMEOUT"} {catch {remove recorders}}
         if {$state eq "TIMEOUT" && $FM2D_Stage eq "STATIC" && [info exists ::FM2D_StaticProgress]} {
             lassign $::FM2D_StaticProgress reached target
-            catch {remove recorders}
             FM2D_WriteStatus TIMEOUT STATIC $reached $target $message
             if {[info exists ::FM2D_AllowPartialStaticTimeout] && $::FM2D_AllowPartialStaticTimeout} {
                 puts "Analysis terminated due to runtime limit; recorded pushover results retained."
@@ -119,5 +120,11 @@ proc FM2D_RecordStaticProgress {} {
     lassign $::FM2D_StaticControl node dof target
     set reached [nodeDisp $node $dof]
     set ::FM2D_StaticProgress [list $reached $target]
-    FM2D_WriteStatus RUNNING STATIC $reached $target "Pushover in progress"
+    # Keep exact progress in memory; limit disk checkpoints to once per second.
+    # Cooperative timeouts publish the exact last accepted step above.
+    set now [clock milliseconds]
+    if {![info exists ::FM2D_LastStaticCheckpoint] || $now-$::FM2D_LastStaticCheckpoint >= 1000} {
+        FM2D_WriteStatus RUNNING STATIC $reached $target "Pushover in progress"
+        set ::FM2D_LastStaticCheckpoint $now
+    }
 }

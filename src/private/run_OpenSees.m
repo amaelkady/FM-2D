@@ -134,15 +134,26 @@ if IDA == 1 || Dynamic_TargetSF==1 || Dynamic_TargetSA==1
                 %% RUN OPENSEES MODEL
                 fclose(fileID4);
                 remainingMinutes=MaxRunTime-toc(realizationClock)/60;
-                if remainingMinutes<=0
-                    error('FM2D:Timeout','Ground-motion realization exceeded its runtime limit.');
-                end
                 Job=struct();
                 if ~isempty(Jobs)
                     Job=Jobs((GM_No-GM_Start)*nRealizations+Ri);
                     Job.ModelFile=strtrim(OpenSEESFileNameX);
                 end
-                [RunTime,RunResult]=run_exe(OpenSEESFileNameX,ShowOpenseesStatus,remainingMinutes,Job);
+                try
+                    if remainingMinutes<=0
+                        error('FM2D:Timeout','Ground-motion realization exceeded its runtime limit.');
+                    end
+                    [RunTime,RunResult]=run_exe(OpenSEESFileNameX,ShowOpenseesStatus,remainingMinutes,Job);
+                catch ME
+                    if ~strcmp(ME.identifier,'FM2D:Timeout') || IDA==1,rethrow(ME);end
+                    % A stopped fixed-intensity record must not abort the remaining GMs.
+                    RunResult=struct('State',"TIMEOUT",'RunTime',toc(realizationClock), ...
+                        'Identifier',ME.identifier,'Message',ME.message);
+                    if ~isempty(fieldnames(Job)),RunResult.Job=Job;end
+                    save_RunResult(fullfile(RFpath,'Results',subfoldername),RunResult);
+                    warning('FM2D:DynamicTimeout','GM %d, realization %d reached its runtime limit; available responses retained.',GM_No,Ri);
+                    break
+                end
                 
                 RunResultFolder=fullfile(RFpath,'Results',subfoldername);
                 save(fullfile(RunResultFolder,'RunResult.mat'),'RunResult');
