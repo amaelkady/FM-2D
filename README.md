@@ -9,7 +9,7 @@ Frame Modeler 2D is an open-source MATLAB-based computational platform for model
 
 --> Current source code                  : v6.2612e   (**With Parallel Computing**)
 
---> Current compiled executable: v6.2612d  (**With Parallel Computing**)
+--> Current compiled executable: v6.2612e  (**With Parallel Computing**)
 
 --> The desktop app is recommended over the web app for demanding models that involve tall buildings and/or multiple ground motions.
 
