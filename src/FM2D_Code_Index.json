@@ -677,7 +677,8 @@
         "private/get_backbone_EEPC.m",
         "private/get_Model_Beam.m",
         "private/load_PRConnParams.m",
-        "private/load_SecData.m"
+        "private/load_SecData.m",
+        "private/get_PZ_Column_Row.m"
       ]
     },
     {
@@ -1164,7 +1165,8 @@
         "private/get_backbone_Column.m",
         "private/get_backbone_PZ.m",
         "private/get_Fiber_Options.m",
-        "private/plot_FiberMember_Ends.m"
+        "private/plot_FiberMember_Ends.m",
+        "private/get_PZ_Column_Row.m"
       ]
     },
     {
@@ -1936,7 +1938,8 @@
       "Name": "write_BeamSpring_CBF.m",
       "Description": "[function] writes Tcl code lines for the main frame beam springs",
       "References": [
-        "private/load_SecData.m"
+        "private/load_SecData.m",
+        "private/get_PZ_Column_Row.m"
       ]
     },
     {
@@ -1945,7 +1948,8 @@
       "Description": "[function] writes Tcl code lines for the main frame beam springs",
       "References": [
         "private/load_PRConnParams.m",
-        "private/load_SecData.m"
+        "private/load_SecData.m",
+        "private/get_PZ_Column_Row.m"
       ]
     },
     {
@@ -2081,7 +2085,8 @@
       "Description": "[function] writes Tcl code lines for model nodes",
       "References": [
         "private/load_SecData.m",
-        "private/load_SecData_RC.m"
+        "private/load_SecData_RC.m",
+        "private/get_PZ_Column_Row.m"
       ]
     },
     {
@@ -2109,7 +2114,8 @@
       "Name": "write_PZelement.m",
       "Description": "[function] writes Tcl code lines for panel zone rigid elements",
       "References": [
-        "private/load_SecData.m"
+        "private/load_SecData.m",
+        "private/get_PZ_Column_Row.m"
       ]
     },
     {
@@ -2117,7 +2123,8 @@
       "Name": "write_PZspring.m",
       "Description": "[function] writes Tcl code lines for panel zone springs",
       "References": [
-        "private/load_SecData.m"
+        "private/load_SecData.m",
+        "private/get_PZ_Column_Row.m"
       ]
     },
     {
@@ -2208,6 +2215,12 @@
       "References": [
         "private/get_GM_Kinematics.m"
       ]
+    },
+    {
+      "Path": "private/get_PZ_Column_Row.m",
+      "Name": "get_PZ_Column_Row.m",
+      "Description": "Column section at the floor joint, following the top segment of the storey below and its splice flag.",
+      "References": []
     }
   ]
 }

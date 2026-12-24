@@ -1,7 +1,7 @@
 function write_BeamSpring_MRF (INP)
 
 global MainDirectory
-load(strcat(MainDirectory,'\temp_unpacked'),'NStory','NBay', 'WBay','ModelELOption','MF_COLUMNS','MF_BEAMS','MFconnection','a','b','c','k_beambracing','fy','Units','BeamElementOption','MF_EEPCs');
+load(strcat(MainDirectory,'\temp_unpacked'),'NStory','NBay', 'WBay','Splice','ModelELOption','MF_COLUMNS','MF_BEAMS','MFconnection','a','b','c','k_beambracing','fy','Units','BeamElementOption','MF_EEPCs');
 
 
 fprintf(INP,'###################################################################################################\n');
@@ -24,7 +24,7 @@ fprintf(INP,'\n');
 end
 
 for Floor=NStory+1:-1:2
-    Story=min(NStory,Floor);
+    Story=get_PZ_Column_Row(Floor,NStory,Splice);
     % Define both ends of each bay using its beam and the local end columns.
     for Bay=1:NBay
         Axisi=Bay; Axisj=Bay+1;

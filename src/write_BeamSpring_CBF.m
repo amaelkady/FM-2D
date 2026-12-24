@@ -1,7 +1,7 @@
 function write_BeamSpring_CBF (INP)
 
 global MainDirectory
-load(strcat(MainDirectory,'\temp_unpacked'),'NStory','NBay', 'WBay', 'FrameType','BraceLayout','MF_COLUMNS','MF_BEAMS','MGP_W','MFconnectionOdd','MFconnectionEven','fy','Units');
+load(strcat(MainDirectory,'\temp_unpacked'),'NStory','NBay', 'WBay','Splice', 'FrameType','BraceLayout','MF_COLUMNS','MF_BEAMS','MGP_W','MFconnectionOdd','MFconnectionEven','fy','Units');
 
 fprintf(INP,'###################################################################################################\n');
 fprintf(INP,'#                                           MF BEAM SPRINGS                                       #\n');
@@ -27,7 +27,7 @@ if FrameType==2
                 Section=MF_BEAMS{Floor-1,Bay};
                 [SecDataB,idx]=load_SecData(Section,Units);
 
-                Section=MF_COLUMNS{Story,Axisi};
+                Section=MF_COLUMNS{get_PZ_Column_Row(Floor,NStory,Splice),Axisi};
                 [SecDataC,idxCi]=load_SecData(Section,Units);
                 
                 H_BEAM =  WBay(Bay)*0.5 - 0.5*SecDataC.d(idxCi) - MGP_W(Story,1)*0.5;
@@ -105,7 +105,7 @@ if FrameType==2
                 Section=MF_BEAMS{Floor-1,Bay};
                 [SecDataB,idx]=load_SecData(Section,Units);
 
-                Section=MF_COLUMNS{Story,Axisi};
+                Section=MF_COLUMNS{get_PZ_Column_Row(Floor,NStory,Splice),Axisi};
                 [SecDataC,idxCi]=load_SecData(Section,Units);
 
                 H_BEAM =  WBay(Bay)*0.5 - 0.5*SecDataC.d(idxCi) - MGP_W(Story,1)*0.5;
@@ -139,10 +139,10 @@ if FrameType==2
                 Section=MF_BEAMS{Floor-1,Bay};
                 [SecDataB,idx]=load_SecData(Section,Units);
                 
-                Section=MF_COLUMNS{Story,Axisi};
+                Section=MF_COLUMNS{get_PZ_Column_Row(Floor,NStory,Splice),Axisi};
                 [SecDataCi,idxCi]=load_SecData(Section,Units);
                 
-                Section=MF_COLUMNS{Story,Axisj};
+                Section=MF_COLUMNS{get_PZ_Column_Row(Floor,NStory,Splice),Axisj};
                 [SecDataCj,idxCj]=load_SecData(Section,Units);
                 
                 H_BEAM =  WBay(Bay) - 0.5*SecDataCi.d(idxCi) - 0.5*SecDataCj.d(idxCj);
@@ -235,7 +235,7 @@ if FrameType==3
             Section=MF_BEAMS{Floor-1,Bay};
             [SecDataB,idx]=load_SecData(Section,Units);
             
-            Section=MF_COLUMNS{Story,Axisi};
+            Section=MF_COLUMNS{get_PZ_Column_Row(Floor,NStory,Splice),Axisi};
             [SecDataC,idxCi]=load_SecData(Section,Units);
             
             H_BEAM =  WBay(Bay)*0.5 - 0.5*SecDataC.d(idxCi) - MGP_W(Story,1)*0.5;
@@ -325,7 +325,7 @@ if FrameType==3
             Section=MF_BEAMS{Floor-1,Bay};
             [SecDataB,idx]=load_SecData(Section,Units);
             
-            Section=MF_COLUMNS{Story,Axisi};
+            Section=MF_COLUMNS{get_PZ_Column_Row(Floor,NStory,Splice),Axisi};
             [SecDataC,idxCi]=load_SecData(Section,Units);
             
             H_BEAM =  WBay(Bay)*0.5 - 0.5*SecDataC.d(idxCi) - MGP_W(Story,1)*0.5;

@@ -1,7 +1,7 @@
 function write_PZelement(INP)
 
 global  MainDirectory
-load(strcat(MainDirectory,'\temp_unpacked'),'NStory','NBay','PZ_Multiplier','MF_COLUMNS','MF_BEAMS','Units');
+load(strcat(MainDirectory,'\temp_unpacked'),'NStory','NBay','PZ_Multiplier','MF_COLUMNS','MF_BEAMS','Splice','Units');
 
 if PZ_Multiplier==1
 fprintf(INP,'###################################################################################################\n');
@@ -26,7 +26,7 @@ for Floor=NStory+1:-1:2
     for Axis=1:NBay+1
         Bay=max(1, Axis-1);
         
-        Section=MF_COLUMNS{Floor-1,Axis};
+        Section=MF_COLUMNS{get_PZ_Column_Row(Floor,NStory,Splice),Axis};
         [SecData,idx]=load_SecData(Section,Units);
         
         columndepth=SecData.d(idx);

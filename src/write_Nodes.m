@@ -115,7 +115,7 @@ if FrameType==2 || FrameType==3
     for Floor=NStory+1:-1:2
         Story=Floor-1;
         for Axis=1:NBay+1
-            Section=MF_COLUMNS{Story,Axis};
+            Section=MF_COLUMNS{get_PZ_Column_Row(Floor,NStory,Splice),Axis};
             [SecData,idx]=load_SecData(Section,Units);
             if Axis==1
                 nodeID=100*Floor+10*Axis+04;
@@ -146,7 +146,7 @@ if FrameType==1
     for Floor=NStory+1:-1:2
         for Axis=1:NBay+1
             Story=Floor-1;
-            Section=MF_COLUMNS{Story,Axis};
+            Section=MF_COLUMNS{get_PZ_Column_Row(Floor,NStory,Splice),Axis};
             [SecData,idx]=load_SecData(Section,Units);
 
             nodeID04=100*Floor+10*Axis+04;
@@ -169,7 +169,7 @@ if FrameType==1
     for Floor=NStory+1:-1:2
         Story=Floor-1;
         for Axis=1:NBay+1
-            Section=MF_COLUMNS{Story,Axis};
+            Section=MF_COLUMNS{get_PZ_Column_Row(Floor,NStory,Splice),Axis};
             [SecData,idx]=load_SecData(Section,Units);
 
             nodeID40=1000*Floor+100*Axis+40;
