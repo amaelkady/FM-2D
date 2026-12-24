@@ -1,7 +1,9 @@
 function write_BeamSpring_CBF (INP)
 
+% Only IMK beams use expected yield stress. Keep the runtime Tcl fy for
+% stress-dependent regressions and the existing 1.06/1.17 calibration in Tcl.
 global MainDirectory
-load(strcat(MainDirectory,'\temp_unpacked'),'NStory','NBay', 'WBay','Splice', 'FrameType','BraceLayout','MF_COLUMNS','MF_BEAMS','MGP_W','MFconnectionOdd','MFconnectionEven','fy','Units');
+load(strcat(MainDirectory,'\temp_unpacked'),'NStory','NBay', 'WBay','Splice', 'FrameType','BraceLayout','MF_COLUMNS','MF_BEAMS','MGP_W','MFconnectionOdd','MFconnectionEven','fy','Ry_beam','Units');
 
 fprintf(INP,'###################################################################################################\n');
 fprintf(INP,'#                                           MF BEAM SPRINGS                                       #\n');
@@ -34,6 +36,7 @@ if FrameType==2
                 L_BEAM = (WBay(Bay)*0.5 - 0.5*SecDataC.d(idxCi) - MGP_W(Story,1)*0.5)*0.5;
                 Lb_BEAM = H_BEAM*0.5;
                 My=1.1*SecDataB.Zx(idx)*fy;
+                MyIMK=SecDataB.Zx(idx)*fy*Ry_beam;
                 
                 SpringID02=900000+Floor*1000+Axis*100+02;
                 SpringID04=900000+Floor*1000+Axis*100+04;
@@ -82,18 +85,18 @@ if FrameType==2
                     if Axis~=1 && Axis~=NBay+1
                         iNode = 100*Floor+10*Axis+02;
                         jNode = 400000+1000*Floor+100*Axis+02;
-                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID02,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID02,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
                         iNode = 400000+1000*Floor+100*Axis+04;
                         jNode = 100*Floor+10*Axis+04;
-                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID04,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID04,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
                     elseif Axis==1
                         iNode = 400000+1000*Floor+100*Axis+04;
                         jNode = 100*Floor+10*Axis+04;
-                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID04,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID04,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
                     elseif Axis==NBay+1
                         iNode = 100*Floor+10*Axis+02;
                         jNode = 400000+1000*Floor+100*Axis+02;
-                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID02,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID02,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
                     end
                 end
             end
@@ -111,17 +114,17 @@ if FrameType==2
                 H_BEAM =  WBay(Bay)*0.5 - 0.5*SecDataC.d(idxCi) - MGP_W(Story,1)*0.5;
                 L_BEAM = (WBay(Bay)*0.5 - 0.5*SecDataC.d(idxCi) - MGP_W(Story,1)*0.5)*0.5;
                 Lb_BEAM = H_BEAM*0.5;
-                My=1.1*SecDataB.Zx(idx)*fy;
+                MyIMK=SecDataB.Zx(idx)*fy*Ry_beam;
                 
                 jNode = 200000+1000*Floor+100*Bay+2;
                 iNode = 200000+1000*Floor+100*Bay+12;
                 SpringID=900000+Floor*1000+Bay*100+22;
-                fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
                 
                 iNode = 200000+1000*Floor+100*Bay+5;
                 jNode = 200000+1000*Floor+100*Bay+15;
                 SpringID=900000+Floor*1000+Bay*100+55;
-                fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
             end
             fprintf(INP,'\n');
         end
@@ -149,6 +152,7 @@ if FrameType==2
                 L_BEAM = (WBay(Bay) - 0.5*SecDataCi.d(idxCi) - 0.5*SecDataCj.d(idxCj))*0.5;
                 Lb_BEAM = H_BEAM*0.5;
                 My=1.1*SecDataB.Zx(idx)*fy;
+                MyIMK=SecDataB.Zx(idx)*fy*Ry_beam;
                 
                 SpringID02=900000+Floor*1000+Axis*100+02;
                 SpringID04=900000+Floor*1000+Axis*100+04;
@@ -197,18 +201,18 @@ if FrameType==2
                     if Axis~=1 && Axis~=NBay+1
                         iNode = 100*Floor+10*Axis+02;
                         jNode = 400000+1000*Floor+100*Axis+02;
-                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID02,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID02,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
                         iNode = 400000+1000*Floor+100*Axis+04;
                         jNode = 100*Floor+10*Axis+04;
-                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID04,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID04,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
                     elseif Axis==1
                         iNode = 400000+1000*Floor+100*Axis+04;
                         jNode = 100*Floor+10*Axis+04;
-                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID04,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID04,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
                     elseif Axis==NBay+1
                         iNode = 100*Floor+10*Axis+02;
                         jNode = 400000+1000*Floor+100*Axis+02;
-                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID02,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID02,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
                     end
 
                 end
@@ -242,6 +246,7 @@ if FrameType==3
             L_BEAM = (WBay(Bay)*0.5 - 0.5*SecDataC.d(idxCi) - MGP_W(Story,1)*0.5)*0.5;
             Lb_BEAM = H_BEAM*0.5;
             My=1.1*SecDataB.Zx(idx)*fy;
+            MyIMK=SecDataB.Zx(idx)*fy*Ry_beam;
             
             SpringID02=900000+Floor*1000+Axis*100+02;
             SpringID04=900000+Floor*1000+Axis*100+04;
@@ -298,20 +303,20 @@ if FrameType==3
                     if BraceLayout==1
                         iNode = 100*Floor+10*Axis+02;
                         jNode = 400000+1000*Floor+100*Axis+02;
-                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID02,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID02,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
                     end
                     iNode = 400000+1000*Floor+100*Axis+04;
                     jNode = 100*Floor+10*Axis+04;
-                    fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID04,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                    fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID04,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
                 elseif Axis==1
                     iNode = 400000+1000*Floor+100*Axis+04;
                     jNode = 100*Floor+10*Axis+04;
-                    fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID04,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                    fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID04,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
                 elseif BraceLayout==1
                     if Axis==NBay+1
                         iNode = 100*Floor+10*Axis+02;
                         jNode = 400000+1000*Floor+100*Axis+02;
-                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID02,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                        fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f]  %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID02,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
                     end
                 end
 
@@ -331,18 +336,18 @@ if FrameType==3
             H_BEAM =  WBay(Bay)*0.5 - 0.5*SecDataC.d(idxCi) - MGP_W(Story,1)*0.5;
             L_BEAM = (WBay(Bay)*0.5 - 0.5*SecDataC.d(idxCi) - MGP_W(Story,1)*0.5)*0.5;
             Lb_BEAM = H_BEAM*0.5;
-            My=1.1*SecDataC.Zx(idx)*fy;
+            MyIMK=SecDataB.Zx(idx)*fy*Ry_beam;
             
             jNode = 200000+1000*Floor+100*Bay+2;
             iNode = 200000+1000*Floor+100*Bay+12;
             SpringID=900000+Floor*1000+Bay*100+22;
-            fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+            fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
             
             if BraceLayout==1
                 iNode = 200000+1000*Floor+100*Bay+5;
                 jNode = 200000+1000*Floor+100*Bay+15;
                 SpringID=900000+Floor*1000+Bay*100+55;
-                fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E $fy [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID,iNode,jNode,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, My, ConnectionType, Units);
+                fprintf(INP,'Spring_Connection_FullyRigid %d %d %d $E [expr {$fy * %.12g}] [expr $Comp_I*%.4f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f $Composite %d %d; ',SpringID,iNode,jNode,Ry_beam,SecDataB.Ix(idx), SecDataB.d(idx), SecDataB.h_tw(idx), SecDataB.bf_tf(idx), SecDataB.ry(idx), H_BEAM, L_BEAM, Lb_BEAM, MyIMK, ConnectionType, Units);
             end
         end
         fprintf(INP,'\n');
