@@ -7,7 +7,7 @@
 ## FM-2D
 Frame Modeler 2D is an open-source MATLAB-based computational platform for modelling and analyzing building assets in OpenSees using state-of-the-art modelling and dynamic analyses guidelines. The current version supports steel MRFs and CBFs.
 
---> Current source code                  : v6.2612d   (**With Parallel Computing**)
+--> Current source code                  : v6.2612e   (**With Parallel Computing**)
 
 --> Current compiled executable: v6.2612d  (**With Parallel Computing**)
 
