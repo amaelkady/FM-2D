@@ -73,6 +73,16 @@ for Story=NStory:-1:1
             if GFX==0; fprintf(INP,'element elasticBeamColumn %7d %7d %7d %.4f $E %.4f $trans_PDelta; ',ElemID02, nodeIDsplice72, nodeIDb, A_GC, I_GC); end
         end
         fprintf(INP,'\n');
+        if GFX==1
+            Section=GF_COLUMNS{Story,1};
+            [SecData,idx]=load_SecData(Section,Units);
+            A_GC = nGC * SecData.Area(idx)/nMF/2;
+            if Orientation==1
+                I_GC = nGC * SecData.Iy(idx)/nMF/2;
+            else
+                I_GC = nGC * SecData.Ix(idx)/nMF/2;
+            end
+        end
         for Axis=NBay+2:NBay+3
             nodeIDt=100*Fi+10*Axis+03;
             nodeIDsplice71=100000+1000*Story+100*Axis+71;

@@ -16,7 +16,8 @@ for Fi=NStory+1:-1:1
         for Axis=1:NBay+1
             Bay=max(1,Axis-1);
 
-            Section=MF_COLUMNS{Si,Axis}; if Splice(Fi-1,1)==1; Section = MF_COLUMNS{Fi,Axis}; end % to account for the fact that whenever there is a splice, the larger/bottom section is specified in Excel
+            % Bottom end of the column above this floor: the current row is below its splice.
+            Section=MF_COLUMNS{Si,Axis};
             SectionC=Section;
             [SecDataC,idx]=load_SecData(Section,Units);
 
@@ -55,30 +56,27 @@ for Fi=NStory+1:-1:1
         for Axis=1:NBay+1
             Bay=max(1,Axis-1);
 
-            Section=MF_COLUMNS{Si,Axis}; if Splice(Fi-1,1)==1; Section = MF_COLUMNS{Fi,Axis}; end % to account for the fact that whenever there is a splice, the larger/bottom section is specified in Excel
+            % Top end of the column below this floor: use the next row only above a splice.
+            Story=Fi-1;
+            Section=MF_COLUMNS{Story,Axis};
+            if Splice(Story,1)==1; Section=MF_COLUMNS{min(Story+1,NStory),Axis}; end
             SectionC=Section;
             [SecDataC,idx]=load_SecData(Section,Units);
 
-            Section=MF_BEAMS{Fi-1,Bay};
+            Section=MF_BEAMS{Story,Bay};
             [SecDataB1,idxB1]=load_SecData(Section,Units);
-
-            Section=MF_BEAMS{Fi-1,Bay};
-            [SecData]=load_SecData (Section, Units);
-            idxB2=get_Section_Index(SecDataB2,Section);
-
-            L_Col  =  HStory(Si) - 0.5*SecDataB1.d(idxB1) - 0.5*SecDataB2.d(idxB2);
-            if Fi==2
-                Section=MF_BEAMS{Fi-1,Bay};
-                [SecData]=load_SecData (Section, Units);
-                idxB1=get_Section_Index(SecDataB1,Section);
-                L_Col  =  HStory(Si-1) - 0.5*SecDataB1.d(idxB1);
+            L_Col = HStory(Story) - 0.5*SecDataB1.d(idxB1);
+            if Story>1
+                Section=MF_BEAMS{Story-1,Bay};
+                [SecDataB2,idxB2]=load_SecData(Section,Units);
+                L_Col = L_Col - 0.5*SecDataB2.d(idxB2);
             end
             Ls_Col  = L_Col*0.5;
             Lb_Col =  L_Col;
 
             My_mod = 1.1 * SecDataC.Zx(idx) * fy;
             Py   = SecDataC.Area(idx) * fy;
-            Py_Col(Si,Axis)   = SecDataC.Area(idx) * fy;
+            Py_Col(Story,Axis)   = SecDataC.Area(idx) * fy;
             PgPy = Pred(Si-1,Axis)/Py;
 
             iNode = 100*Fi+10*Axis+01;
@@ -87,7 +85,7 @@ for Fi=NStory+1:-1:1
 
             if ColElementOption==1
                 if ~contains(SectionC, 'W')==0
-                    fprintf(INP,'Spring_Column_WideFlange %7d %7d %7d $E $fy %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %d; ', SpringID,iNode,jNode,SecData.Ix(idx),SecData.d(idx), SecData.h_tw(idx), SecData.bf_tf(idx),SecData.ry(idx),L_Col,Ls_Col,Lb_Col,My_mod,PgPy,Units);
+                    fprintf(INP,'Spring_Column_WideFlange %7d %7d %7d $E $fy %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %d; ', SpringID,iNode,jNode,SecDataC.Ix(idx),SecDataC.d(idx), SecDataC.h_tw(idx), SecDataC.bf_tf(idx),SecDataC.ry(idx),L_Col,Ls_Col,Lb_Col,My_mod,PgPy,Units);
                 elseif ~contains(SectionC, 'HSS')==0
                     fprintf(INP,'Spring_Column_HSS %7d %7d %7d $E $fy %.4f %.4f %.4f %.4f %.4f; ', SpringID,iNode,jNode,SecDataC.Ix(idx), SecDataC.h_t(idx),L_Col,My_mod,PgPy);
                 end
@@ -149,7 +147,7 @@ for Fi=NStory+1:-1:1
             Section=MF_BEAMS{Fi-1,Bay};
             [SecDataB1,idxB1]=load_SecData(Section,Units);
 
-            L_Col  =  HStory(Si) - 0.5*SecDataB1.d(idxB1) - 0.5*SecDataB1.d(idxB1);
+            L_Col  =  HStory(Si) - 0.5*SecDataB1.d(idxB1);
             Ls_Col  = L_Col*0.5;
             Lb_Col =  L_Col;
 

@@ -1,5 +1,5 @@
 {
-  "Updated": "2026-12-16",
+  "Updated": "2026-12-24",
   "Groups": [
     {
       "Title": "Project definition",
@@ -1976,7 +1976,6 @@
       "Description": "[function] writes Tcl code lines for the main frame column springs",
       "References": [
         "private/get_Col_Axial_Force.m",
-        "private/get_Section_Index.m",
         "private/load_SecData.m"
       ]
     },

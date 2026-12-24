@@ -91,7 +91,7 @@ if FrameType~=4
                 elseif ColElementOption==4
                     secID=secID+1; matID=matID+2;
                     if Units==1; transUnit=6.89476/1000; else; transUnit=1; end
-                    fprintf(INP,'Fiber_WF_HLB %5d %5d %.4f %.4f %.4f %.4f $E [expr $fy*%.2f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f; ', secID, matID, SecData.d(idx), SecData.bf(idx), SecData.tf(idx), SecData.tw(idx), Ry_column, Material.Qinf(SteelMatID+1,1)*transUnit, Material.b(SteelMatID+1,1), Material.Dinf(SteelMatID+1,1)*transUnit, Material.a(SteelMatID+1,1), Material.C1(SteelMatID+1,1)*transUnit, Material.gamma1(SteelMatID+1,1), Material.C2(SteelMatID+1,1)*transUnit, Material.gamma2(SteelMatID+1,1)); 
+                    fprintf(INP,'Fiber_WF_HLB %5d %5d %.4f %.4f %.4f %.4f $E [expr $fy*%.2f] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f; ', secID, matID, SecData.d(idx1), SecData.bf(idx1), SecData.tf(idx1), SecData.tw(idx1), Ry_column, Material.Qinf(SteelMatID+1,1)*transUnit, Material.b(SteelMatID+1,1), Material.Dinf(SteelMatID+1,1)*transUnit, Material.a(SteelMatID+1,1), Material.C1(SteelMatID+1,1)*transUnit, Material.gamma1(SteelMatID+1,1), Material.C2(SteelMatID+1,1)*transUnit, Material.gamma2(SteelMatID+1,1)); 
                     fprintf(INP,'element forceBeamColumn %d   %d  %d  $trans_selected   "NewtonCotes  %d 5" -iter 50 1e-5;\n', ElemID02, nodeIDsplice72, nodeIDb, secID);
                 end
 

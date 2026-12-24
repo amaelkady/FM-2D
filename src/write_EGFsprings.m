@@ -15,7 +15,7 @@ for Story=NStory:-1:1
     Iy_MFcolumns(Story,1)=0;
     Zy_MFcolumns(Story,1)=0;
     for Axis=1:NBay+1
-        Section=MF_COLUMNS{Story,Axis}; if Splice(Story,1)==1; Section = MF_COLUMNS{Story+1,Axis}; end % to account for the fact that whenever there is a splice, the larger/bottom section is specified in Excel
+        Section=MF_COLUMNS{Story,Axis};
         [SecData,idx]=load_SecData(Section,Units);
         Iy_MFcolumns(Story,1)=0; %Iy_MFcolumns(Story,1)+SecData.Iy(idx);
         Zy_MFcolumns(Story,1)=0; %Zy_MFcolumns(Story,1)+SecData.Zy(idx);
@@ -30,7 +30,7 @@ for Floor=NStory+1:-1:1
 
 
     if GFX==1
-        Section=GF_COLUMNS{Story,1}; if Splice(Story,1)==1; Section = GF_COLUMNS{Floor,1}; end % to account for the fact that whenever there is a splice, the larger/bottom section is specified in Excel
+        Section=GF_COLUMNS{Story,1};
         [SecData,idx]=load_SecData(Section,Units);
         if Orientation==1
             I_GC = nGC *  SecData.Iy(idx)/nMF/2;
@@ -68,6 +68,23 @@ for Floor=NStory+1:-1:1
         fprintf(INP,'\n');
 
 
+        % The spring below this floor belongs to the previous storey's upper segment.
+        if GFX==1
+            Story=Floor-1;
+            SectionRow=Story;
+            if Splice(Story,1)==1,SectionRow=min(Story+1,NStory);end
+            [SecData,idx]=load_SecData(GF_COLUMNS{SectionRow,1},Units);
+            A_GC = nGC * SecData.Area(idx)/nMF/2;
+            if Orientation==1
+                I_GC = nGC * SecData.Iy(idx)/nMF/2;
+                Z_GC = nGC * SecData.Zy(idx)/nMF/2;
+            else
+                I_GC = nGC * SecData.Ix(idx)/nMF/2;
+                Z_GC = nGC * SecData.Zx(idx)/nMF/2;
+            end
+            H_GC=HStory(Story);L_GC=H_GC/2;Lb_GC=H_GC;
+            My_GC=1.1 * fy * (Z_GC + Zy_MFcolumns(Story,1));
+        end
         for Axis=NBay+2:NBay+3
             nodeID1=(10*Floor+Axis)*10;
             nodeID2=100*Floor+10*Axis+01;
@@ -151,7 +168,7 @@ for Floor=NStory+1:-1:2
             [ConData]=load_PRConnParams (Connectioni, GFconnection);
         end
 
-        Section=GF_COLUMNS{Story,1}; if Splice(Story,1)==1; Section = GF_COLUMNS{Floor,1}; end % to account for the fact that whenever there is a splice, the larger/bottom section is specified in Excel
+        Section=GF_COLUMNS{min(NStory,Floor),1}; % Column at this beam-column joint.
         [SecData,idxC]=load_SecData(Section,Units);
 
         Section=GF_BEAMS{Floor-1,1};
