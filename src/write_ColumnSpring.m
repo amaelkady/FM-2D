@@ -1,7 +1,7 @@
 function [Py_Col]=write_ColumnSpring (INP)
 
 global MainDirectory
-load(strcat(MainDirectory,'\temp_unpacked'), 'NStory', 'NBay', 'HStory', 'ColElementOption', 'PM_Option', 'MF_COLUMNS', 'MF_BEAMS', 'Splice', 'fy', 'Units');
+load(strcat(MainDirectory,'\temp_unpacked'), 'NStory', 'NBay', 'HStory', 'ColElementOption', 'PM_Option', 'MF_COLUMNS', 'MF_BEAMS', 'Splice', 'fy', 'Ry_column', 'Units');
 
 fprintf(INP,'###################################################################################################\n');
 fprintf(INP,'#                                           MF COLUMN SPRINGS                                     #\n');
@@ -31,9 +31,8 @@ for Fi=NStory+1:-1:1
             Ls_Col =  L_Col*0.5;
             Lb_Col =  L_Col;
 
-            My_mod = SecDataC.Zx(idx) * fy;
-            Py   = SecDataC.Area(idx) * fy;
-            Py_Col(Si,Axis)   = SecDataC.Area(idx) * fy;
+            [My_mod,Py]=columnStrength(SectionC,SecDataC,idx,fy,Ry_column,1);
+            Py_Col(Si,Axis)   = Py;
             PgPy = Pred(Si,Axis)/Py;
 
             iNode = 400000+1000*Fi+100*Axis+03;
@@ -74,9 +73,8 @@ for Fi=NStory+1:-1:1
             Ls_Col  = L_Col*0.5;
             Lb_Col =  L_Col;
 
-            My_mod = 1.1 * SecDataC.Zx(idx) * fy;
-            Py   = SecDataC.Area(idx) * fy;
-            Py_Col(Story,Axis)   = SecDataC.Area(idx) * fy;
+            [My_mod,Py]=columnStrength(SectionC,SecDataC,idx,fy,Ry_column,1.1);
+            Py_Col(Story,Axis)   = Py;
             PgPy = Pred(Si-1,Axis)/Py;
 
             iNode = 100*Fi+10*Axis+01;
@@ -113,10 +111,9 @@ for Fi=NStory+1:-1:1
             L_Col  = HStory(Si) - 0.5*SecDataB1.d(idxB1) - 0.5*SecDataB2.d(idxB2);
             Ls_Col = L_Col*0.5;
             Lb_Col = L_Col;
-            My_mod = 1.1 * SecDataC.Zx(idx) * fy;
+            [My_mod,Py]=columnStrength(SectionC,SecDataC,idx,fy,Ry_column,1.1);
 
-            Py   = SecDataC.Area(idx) * fy;
-            Py_Col(Si,Axis)   = SecDataC.Area(idx) * fy;
+            Py_Col(Si,Axis)   = Py;
             PgPy = Pred(Si,Axis)/Py;
 
             iNode = 100*Fi+10*Axis+01;
@@ -151,9 +148,8 @@ for Fi=NStory+1:-1:1
             Ls_Col  = L_Col*0.5;
             Lb_Col =  L_Col;
 
-            My_mod = 1.1 * SecDataC.Zx(idx) * fy;
-            Py   = SecDataC.Area(idx) * fy;
-            Py_Col(Si,Axis)   = SecDataC.Area(idx) * fy;
+            [My_mod,Py]=columnStrength(SectionC,SecDataC,idx,fy,Ry_column,1.1);
+            Py_Col(Si,Axis)   = Py;
             PgPy = Pred(Si,Axis)/Py;
 
             iNode = 100*Fi+10*Axis+01;
@@ -188,9 +184,8 @@ for Fi=NStory+1:-1:1
             Ls_Col =  L_Col*0.5;
             Lb_Col =  L_Col;
 
-            My_mod = 1.1 * SecDataC.Zx(idx) * fy;
-            Py   = SecDataC.Area(idx) * fy;
-            Py_Col(Si,Axis)   = SecDataC.Area(idx) * fy;
+            [My_mod,Py]=columnStrength(SectionC,SecDataC,idx,fy,Ry_column,1.1);
+            Py_Col(Si,Axis)   = Py;
             PgPy = Pred(Si,Axis)/Py;
 
             iNode = (10*Fi+Axis)*10;
@@ -213,3 +208,18 @@ for Fi=NStory+1:-1:1
     fprintf(INP,'\n');
 end
 fprintf(INP,'\n');
+end
+
+function [My,Py]=columnStrength(section,data,index,fy,Ry_column,hssFactor)
+% Use expected yield for both WF capacities. Tcl supplies cyclic hardening.
+% Retain the original HSS moment factor and nominal axial yield capacity.
+if contains(section,'HSS')
+    My=hssFactor*data.Zx(index)*fy;
+    Py=data.Area(index)*fy;
+else
+    validateattributes(Ry_column,{'numeric'},{'scalar','positive','finite'});
+    Fye=Ry_column*fy;
+    My=data.Zx(index)*Fye;
+    Py=data.Area(index)*Fye;
+end
+end

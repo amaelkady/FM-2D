@@ -1,7 +1,7 @@
 function write_EGFsprings (INP)
 
 global MainDirectory 
-load(strcat(MainDirectory,'\temp_unpacked'),'NStory','NBay','GFX','GFconnection', 'GF_Connection','CompositeX', 'Orientation','MF_COLUMNS','MF_BEAMS','GF_COLUMNS','GF_BEAMS','Splice', 'LOAD', 'nMF', 'nGC','nGB', 'TribAreaIn', 'TribAreaEx', 'HStory', 'TA_MF', 'fy', 'Units');
+load(strcat(MainDirectory,'\temp_unpacked'),'NStory','NBay','GFX','GFconnection', 'GF_Connection','CompositeX', 'Orientation','MF_COLUMNS','MF_BEAMS','GF_COLUMNS','GF_BEAMS','Splice', 'LOAD', 'nMF', 'nGC','nGB', 'TribAreaIn', 'TribAreaEx', 'HStory', 'TA_MF', 'fy', 'Ry_column', 'Units');
 
 v2struct(LOAD);
 
@@ -31,6 +31,7 @@ for Floor=NStory+1:-1:1
 
     if GFX==1
         Section=GF_COLUMNS{Story,1};
+        [axialFy,momentFy]=gravityStrength(Section,fy,Ry_column);
         [SecData,idx]=load_SecData(Section,Units);
         if Orientation==1
             I_GC = nGC *  SecData.Iy(idx)/nMF/2;
@@ -57,8 +58,8 @@ for Floor=NStory+1:-1:1
             SpringID=900000+Floor*1000+Axis*100+03;
             if GFX==1
                 Pg_EGF   = (cDL_W * RoofDL + cLL_W * RoofLL + cGL_W * RoofGL) * Area_EGF + (cDL_W * TypicalDL + cLL_W * TypicalLL + cGL_W * TypicalGL) * Area_EGF * (NStory+1 - Floor -1);
-                PgPy_GC  = Pg_EGF/(A_GC*fy);
-                My_GC =	1.1 * fy * (Z_GC + Zy_MFcolumns(Story,1));
+                PgPy_GC  = Pg_EGF/(A_GC*axialFy);
+                My_GC =	momentFy * (Z_GC + Zy_MFcolumns(Story,1));
                 fprintf(INP,'Spring_Column_WideFlange  %7d %7d %7d $E $fy [expr (%.4f + %.4f)] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %d; ', SpringID,nodeID1,nodeID2,I_GC, Iy_MFcolumns(Story,1),SecData.d(idx), SecData.h_tw(idx), SecData.bf_tf(idx),SecData.ry(idx), H_GC,L_GC,Lb_GC,My_GC, PgPy_GC, Units);
             else
                 fprintf(INP,'Spring_Zero %7d %7d %7d; ', SpringID, nodeID1, nodeID2);
@@ -73,6 +74,7 @@ for Floor=NStory+1:-1:1
             Story=Floor-1;
             SectionRow=Story;
             if Splice(Story,1)==1,SectionRow=min(Story+1,NStory);end
+            [axialFy,momentFy]=gravityStrength(GF_COLUMNS{SectionRow,1},fy,Ry_column);
             [SecData,idx]=load_SecData(GF_COLUMNS{SectionRow,1},Units);
             A_GC = nGC * SecData.Area(idx)/nMF/2;
             if Orientation==1
@@ -83,7 +85,7 @@ for Floor=NStory+1:-1:1
                 Z_GC = nGC * SecData.Zx(idx)/nMF/2;
             end
             H_GC=HStory(Story);L_GC=H_GC/2;Lb_GC=H_GC;
-            My_GC=1.1 * fy * (Z_GC + Zy_MFcolumns(Story,1));
+            My_GC=momentFy * (Z_GC + Zy_MFcolumns(Story,1));
         end
         for Axis=NBay+2:NBay+3
             nodeID1=(10*Floor+Axis)*10;
@@ -91,7 +93,7 @@ for Floor=NStory+1:-1:1
             SpringID=900000+Floor*1000+Axis*100+01;
             if GFX==1
                 Pg_EGF   = (cDL_W * RoofDL + cLL_W * RoofLL + cGL_W * RoofGL) * Area_EGF + (cDL_W * TypicalDL + cLL_W * TypicalLL + cGL_W * TypicalGL) * Area_EGF * (NStory+1 - Floor);
-                PgPy_GC  = Pg_EGF/(A_GC*fy);
+                PgPy_GC  = Pg_EGF/(A_GC*axialFy);
                 fprintf(INP,'Spring_Column_WideFlange  %7d %7d %7d $E $fy [expr (%.4f + %.4f)] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %d; ', SpringID,nodeID1,nodeID2,I_GC, Iy_MFcolumns(Story,1),SecData.d(idx), SecData.h_tw(idx), SecData.bf_tf(idx),SecData.ry(idx), H_GC,L_GC,Lb_GC,My_GC, PgPy_GC, Units);
             else
                 fprintf(INP,'Spring_Zero %7d %7d %7d; ', SpringID, nodeID1, nodeID2);
@@ -108,8 +110,8 @@ for Floor=NStory+1:-1:1
             SpringID=900000+Floor*1000+Axis*100+01;
             if GFX==1
                 Pg_EGF   = (cDL_W * RoofDL + cLL_W * RoofLL + cGL_W * RoofGL) * Area_EGF;
-                PgPy_GC  = Pg_EGF/(A_GC*fy);
-                My_GC =	1.1 * fy * (Z_GC + Zy_MFcolumns(Story,1));
+                PgPy_GC  = Pg_EGF/(A_GC*axialFy);
+                My_GC =	momentFy * (Z_GC + Zy_MFcolumns(Story,1));
                 fprintf(INP,'Spring_Column_WideFlange  %7d %7d %7d $E $fy [expr (%.4f + %.4f)] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %d; ', SpringID,nodeID1,nodeID2, I_GC, Iy_MFcolumns(Story,1),SecData.d(idx), SecData.h_tw(idx), SecData.bf_tf(idx),SecData.ry(idx), H_GC,L_GC,Lb_GC,My_GC, PgPy_GC, Units);
             else
                 fprintf(INP,'Spring_Zero %7d %7d %7d; ', SpringID, nodeID1,nodeID2);
@@ -126,8 +128,8 @@ for Floor=NStory+1:-1:1
             SpringID=900000+Floor*1000+Axis*100+03;
             if GFX==1
                 Pg_EGF   = (cDL_W * RoofDL + cLL_W * RoofLL + cGL_W * RoofGL) * Area_EGF + (cDL_W * TypicalDL + cLL_W * TypicalLL + cGL_W * TypicalGL) * Area_EGF * (NStory-1);
-                PgPy_GC  = Pg_EGF/(A_GC*fy);
-                My_GC =	1.1 * fy * (Z_GC + Zy_MFcolumns(Story,1));
+                PgPy_GC  = Pg_EGF/(A_GC*axialFy);
+                My_GC =	momentFy * (Z_GC + Zy_MFcolumns(Story,1));
                 fprintf(INP,'Spring_Column_WideFlange  %7d %7d %7d $E $fy [expr (%.4f + %.4f)] %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %.4f %d; ', SpringID,nodeID1,nodeID2, I_GC, Iy_MFcolumns(Story,1),SecData.d(idx), SecData.h_tw(idx), SecData.bf_tf(idx),SecData.ry(idx), H_GC,L_GC,Lb_GC,My_GC, PgPy_GC, Units);
             else
                 fprintf(INP,'Spring_Zero %7d %7d %7d; ', SpringID, nodeID1,nodeID2);
@@ -215,3 +217,15 @@ for Floor=NStory+1:-1:2
     fprintf(INP,'\n');
 end
 fprintf(INP,'\n');
+end
+
+function [axialFy,momentFy]=gravityStrength(section,fy,Ry_column)
+% Re-evaluate the strength whenever a splice changes the gravity section.
+if contains(section,'HSS')
+    axialFy=fy;
+    momentFy=1.1*fy;
+else
+    axialFy=Ry_column*fy;
+    momentFy=axialFy;
+end
+end
